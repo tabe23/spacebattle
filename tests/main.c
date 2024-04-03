@@ -8,6 +8,8 @@
 
  //ceci est un commentaire pertinante
 
+ //commentaire de Manu
+
 #include "sdl2-light.h"
 
 

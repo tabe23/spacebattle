@@ -19,6 +19,10 @@
  */
 #define SCREEN_HEIGHT 480
 
+/**
+ * \brief Vitesse de mouvement du sprite
+ */
+#define VITESSE 5
 
 /**
  * \brief Taille d'un vaisseau
@@ -98,9 +102,30 @@ struct sprite_s{
 
 void init_data(world_t * world){
     
-    //on n'est pas à la fin du jeu
+    world->vaisseau_jeu->x = (SCREEN_WIDTH/2) - (SHIP_SIZE/2) ;
+    world->vaisseau_jeu->y = SCREEN_HEIGHT - SHIP_SIZE ;
+    world->vaisseau_jeu->vitesse = 0;
+    world->vaisseau_jeu->w = SHIP_SIZE;
+    world->vaisseau_jeu->h = SHIP_SIZE;
     world->gameover = 0;
     
+}
+
+/**
+*@brief la fonction qui initialise le sprite avec les paramètres de position et sa vitesse de mouvement
+*\param sprite un sprite  
+*\param x l'abscisse
+*\param y l'ordonée
+*\param w width
+*\param h height
+*\param v vitesse de mouvement
+*/
+void init_sprite(sprite_t *sprite, int x, int y, int w, int h, int v){
+    sprite->x = x;
+    sprite->y = y;
+    sprite->w = w;
+    sprite->h = h;
+    sprite->vitesse = v;
 }
 
 

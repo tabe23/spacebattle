@@ -1,0 +1,110 @@
+\begin{theindex}
+
+  \item {apply\_background}
+    \subitem {main.c}, \hyperpage{9}
+  \item {apply\_texture}
+    \subitem {sdl2-\/light.c}, \hyperpage{14}
+
+  \indexspace
+
+  \item {background}
+    \subitem {textures\_s}, \hyperpage{5}
+
+  \indexspace
+
+  \item {clean}
+    \subitem {main.c}, \hyperpage{9}
+  \item {clean\_data}
+    \subitem {main.c}, \hyperpage{10}
+  \item {clean\_sdl}
+    \subitem {sdl2-\/light.c}, \hyperpage{14}
+  \item {clean\_texture}
+    \subitem {sdl2-\/light.c}, \hyperpage{14}
+  \item {clean\_textures}
+    \subitem {main.c}, \hyperpage{10}
+  \item {clear\_renderer}
+    \subitem {sdl2-\/light.c}, \hyperpage{15}
+
+  \indexspace
+
+  \item {gameover}
+    \subitem {world\_s}, \hyperpage{6}
+
+  \indexspace
+
+  \item {handle\_events}
+    \subitem {main.c}, \hyperpage{10}
+
+  \indexspace
+
+  \item {init}
+    \subitem {main.c}, \hyperpage{10}
+  \item {init\_data}
+    \subitem {main.c}, \hyperpage{11}
+  \item {init\_sdl}
+    \subitem {sdl2-\/light.c}, \hyperpage{15}
+  \item {init\_textures}
+    \subitem {main.c}, \hyperpage{11}
+  \item {is\_game\_over}
+    \subitem {main.c}, \hyperpage{11}
+
+  \indexspace
+
+  \item {load\_image}
+    \subitem {sdl2-\/light.c}, \hyperpage{15}
+
+  \indexspace
+
+  \item {main.c}, \hyperpage{7}
+    \subitem {apply\_background}, \hyperpage{9}
+    \subitem {clean}, \hyperpage{9}
+    \subitem {clean\_data}, \hyperpage{10}
+    \subitem {clean\_textures}, \hyperpage{10}
+    \subitem {handle\_events}, \hyperpage{10}
+    \subitem {init}, \hyperpage{10}
+    \subitem {init\_data}, \hyperpage{11}
+    \subitem {init\_textures}, \hyperpage{11}
+    \subitem {is\_game\_over}, \hyperpage{11}
+    \subitem {refresh\_graphics}, \hyperpage{12}
+    \subitem {update\_data}, \hyperpage{12}
+
+  \indexspace
+
+  \item {pause}
+    \subitem {sdl2-\/light.c}, \hyperpage{16}
+
+  \indexspace
+
+  \item {refresh\_graphics}
+    \subitem {main.c}, \hyperpage{12}
+
+  \indexspace
+
+  \item {sdl2-\/light.c}, \hyperpage{12}
+    \subitem {apply\_texture}, \hyperpage{14}
+    \subitem {clean\_sdl}, \hyperpage{14}
+    \subitem {clean\_texture}, \hyperpage{14}
+    \subitem {clear\_renderer}, \hyperpage{15}
+    \subitem {init\_sdl}, \hyperpage{15}
+    \subitem {load\_image}, \hyperpage{15}
+    \subitem {pause}, \hyperpage{16}
+    \subitem {update\_screen}, \hyperpage{16}
+
+  \indexspace
+
+  \item {textures\_s}, \hyperpage{5}
+    \subitem {background}, \hyperpage{5}
+
+  \indexspace
+
+  \item {update\_data}
+    \subitem {main.c}, \hyperpage{12}
+  \item {update\_screen}
+    \subitem {sdl2-\/light.c}, \hyperpage{16}
+
+  \indexspace
+
+  \item {world\_s}, \hyperpage{5}
+    \subitem {gameover}, \hyperpage{6}
+
+\end{theindex}

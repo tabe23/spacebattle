@@ -6,6 +6,8 @@
  * \date 18 mars 2020
  */
 
+ //ceci est un commentaire pertinante
+
 #include "sdl2-light.h"
 
 

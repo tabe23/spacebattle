@@ -33,6 +33,10 @@
 
 #define MISSILE_SIZE 8
 
+/**
+ *\brief Type qui correspond au données d'un sprite du jeu
+*/
+typedef struct sprite_s sprite_t;
 
 
 /**
@@ -57,9 +61,7 @@ typedef struct textures_s textures_t;
 */
 
 struct world_s{
-    /*
-      A COMPLETER
-     */
+    sprite_t *vaisseau_jeu; /*!< champ qui correspond au vaisseau */
     
     int gameover; /*!< Champ indiquant si l'on est à la fin du jeu */
 
@@ -72,15 +74,17 @@ struct world_s{
 typedef struct world_s world_t;
 
 /**
- *@brief Type qui correspond a un sprite de jeu
+ *@brief Répresentation pour stocker un vaisseau
 */
 struct sprite_s{
-    int x;
-    int y;
-    int h;
-    int w;
-    int vitesse;
+    int x; /*!< abscisee */
+    int y; /*!< ordonée */
+    int h; /*!< height */
+    int w; /*!< width */
+    int vitesse; /* vitesse verticale*/
 };
+
+
 
 
 

@@ -71,6 +71,17 @@ struct world_s{
 
 typedef struct world_s world_t;
 
+/**
+ *@brief Type qui correspond a un sprite de jeu
+*/
+struct sprite_s{
+    int x;
+    int y;
+    int h;
+    int w;
+    int vitesse;
+};
+
 
 
 
@@ -173,7 +184,7 @@ void clean_textures(textures_t *textures){
 void  init_textures(SDL_Renderer *renderer, textures_t *textures){
     textures->background = load_image( "ressources/space-background.bmp",renderer);
     
-    /* A COMPLETER */
+    
 
     
 }

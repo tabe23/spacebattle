@@ -37,10 +37,6 @@
 
 #define MISSILE_SIZE 8
 
-/**
- *\brief Type qui correspond au données d'un sprite du jeu
-*/
-typedef struct sprite_s sprite_t;
 
 
 /**
@@ -49,7 +45,7 @@ typedef struct sprite_s sprite_t;
 
 struct textures_s{
     SDL_Texture* background; /*!< Texture liée à l'image du fond de l'écran. */
-    /* A COMPLETER */
+    SDL_Texture* vaisseau ; /*!< Texture liée au vaisseau */
 };
 
 
@@ -58,24 +54,6 @@ struct textures_s{
 */
 
 typedef struct textures_s textures_t;
-
-
-/**
- * \brief Représentation du monde du jeu
-*/
-
-struct world_s{
-    sprite_t *vaisseau_jeu; /*!< champ qui correspond au vaisseau */
-    
-    int gameover; /*!< Champ indiquant si l'on est à la fin du jeu */
-
-};
-
-/**
- * \brief Type qui correspond aux données du monde
- */
-
-typedef struct world_s world_t;
 
 /**
  *@brief Répresentation pour stocker un vaisseau
@@ -88,28 +66,29 @@ struct sprite_s{
     int vitesse; /* vitesse verticale*/
 };
 
-
-
-
-
-
+/**
+ *\brief Type qui correspond au données d'un sprite du jeu
+*/
+typedef struct sprite_s sprite_t;
 
 /**
- * \brief La fonction initialise les données du monde du jeu
- * \param world les données du monde
+ * \brief Représentation du monde du jeu
+*/
+
+struct world_s{
+    sprite_t vaisseau; /*!< champ qui correspond au vaisseau */
+    
+    int gameover; /*!< Champ indiquant si l'on est à la fin du jeu */
+
+};
+
+/**
+ * \brief Type qui correspond aux données du monde
  */
 
+typedef struct world_s world_t;
 
-void init_data(world_t * world){
-    
-    world->vaisseau_jeu->x = (SCREEN_WIDTH/2) - (SHIP_SIZE/2) ;
-    world->vaisseau_jeu->y = SCREEN_HEIGHT - SHIP_SIZE ;
-    world->vaisseau_jeu->vitesse = 0;
-    world->vaisseau_jeu->w = SHIP_SIZE;
-    world->vaisseau_jeu->h = SHIP_SIZE;
-    world->gameover = 0;
-    
-}
+
 
 /**
 *@brief la fonction qui initialise le sprite avec les paramètres de position et sa vitesse de mouvement
@@ -127,6 +106,34 @@ void init_sprite(sprite_t *sprite, int x, int y, int w, int h, int v){
     sprite->h = h;
     sprite->vitesse = v;
 }
+
+/**
+*\brief foction qui gère l'affichage du sprite
+*l'abscisse, l'ordonée , largeur et hauteur
+*\param sprite qui est la vaisseau  
+*/
+void print_sprite(sprite_t *sprite){
+    printf("l'abscisse de sprite est %d et l'ordonée est %d \n",sprite->x,sprite->y);
+    printf("l'hauteur du sprite est %d et la largeur du sprite est %d \n",sprite->h,sprite->w);
+    printf("la vitesse du sprite est %d \n", sprite->vitesse);
+
+}
+
+/**
+ * \brief La fonction initialise les données du monde du jeu
+ * \param world les données du monde
+ */
+
+
+void init_data(world_t * world){
+    
+    init_sprite( &(world->vaisseau) ,SCREEN_WIDTH/2 - SHIP_SIZE/2,SCREEN_HEIGHT - SHIP_SIZE -SHIP_SIZE/2 , SHIP_SIZE,SHIP_SIZE, 0) ;
+    print_sprite(&(world->vaisseau));
+
+    world->gameover = 0;
+    
+}
+
 
 
 /**
@@ -188,6 +195,17 @@ void handle_events(SDL_Event *event,world_t *world){
                  printf("La touche D est appuyée\n");
               }
          }
+          if(event->key.keysym.sym == SDLK_LEFT && (world->vaisseau.x - 6) > 0){
+                 printf("Déplacement vers la gauche\n");
+                 world->vaisseau.x = world->vaisseau.x - VITESSE;
+                 print_sprite(&(world->vaisseau));
+              }
+              if(event->key.keysym.sym == SDLK_RIGHT && ((SCREEN_WIDTH - 36) - world->vaisseau.x ) > 0){
+                 printf("Déplacement vers le droite\n");
+                 world->vaisseau.x = world->vaisseau.x  + VITESSE;
+                 print_sprite(&(world->vaisseau));
+              }
+
     }
 }
 
@@ -199,7 +217,7 @@ void handle_events(SDL_Event *event,world_t *world){
 
 void clean_textures(textures_t *textures){
     clean_texture(textures->background);
-    /* A COMPLETER */
+    clean_texture(textures->vaisseau);
 }
 
 
@@ -212,9 +230,7 @@ void clean_textures(textures_t *textures){
 
 void  init_textures(SDL_Renderer *renderer, textures_t *textures){
     textures->background = load_image( "ressources/space-background.bmp",renderer);
-    
-    
-
+    textures->vaisseau = load_image( "ressources/spaceship.bmp",renderer);
     
 }
 
@@ -231,6 +247,16 @@ void apply_background(SDL_Renderer *renderer, textures_t *textures){
     }
 }
 
+/**
+*\brief fonction qui applique la texture texture associée au sprite sprite sur le renderer renderer à la position indiquée dans le sprite
+*\param renderer 
+*\param texture
+*\param sprite le vaisseau
+*/
+void apply_sprite(SDL_Renderer *renderer, SDL_Texture *texture, sprite_t *sprite){
+    apply_texture(texture,renderer,sprite->x,sprite->y);
+
+}
 
 
 
@@ -249,7 +275,9 @@ void refresh_graphics(SDL_Renderer *renderer, world_t *world,textures_t *texture
     
     //application des textures dans le renderer
     apply_background(renderer, textures);
-    /* A COMPLETER */
+    
+    //onaffichage du vaisseau
+    apply_sprite(renderer,textures->vaisseau,&(world->vaisseau));
     
     // on met à jour l'écran
     update_screen(renderer);

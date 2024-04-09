@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['update_5fdata_71',['update_data',['../main_8c.html#a6c91f82a5ece8b14628159353390adf4',1,'main.c']]],
-  ['update_5fscreen_72',['update_screen',['../sdl2-light_8c.html#adaf353d9ae01b52dd37cd0adf2d5c9ee',1,'sdl2-light.c']]]
+  ['set_5finvisible_76',['set_invisible',['../main_8c.html#a310d864b4e6e21bfe4feed9423f63bde',1,'main.c']]],
+  ['set_5fvisible_77',['set_visible',['../main_8c.html#aee549ac1a0d6dfe60fb0dadd4cf1ad07',1,'main.c']]]
 ];

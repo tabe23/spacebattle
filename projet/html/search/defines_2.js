@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['screen_5fheight_86',['SCREEN_HEIGHT',['../main_8c.html#a6974d08a74da681b3957b2fead2608b8',1,'main.c']]],
-  ['screen_5fwidth_87',['SCREEN_WIDTH',['../main_8c.html#a2cd109632a6dcccaa80b43561b1ab700',1,'main.c']]],
-  ['ship_5fsize_88',['SHIP_SIZE',['../main_8c.html#acdcd3f5ea90cace068825537fe274dbe',1,'main.c']]]
+  ['missile_5fsize_94',['MISSILE_SIZE',['../main_8c.html#a2114f408e3a4cba5116b29531d8a6f45',1,'main.c']]],
+  ['missle_5fspeed_95',['MISSLE_SPEED',['../main_8c.html#aad38739b415f11d1c66ce2d80cc57ab6',1,'main.c']]]
 ];

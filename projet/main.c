@@ -20,6 +20,11 @@
 #define SCREEN_HEIGHT 480
 
 /**
+ * \brief Vitesse du missile
+ */
+#define MISSLE_SPEED 10
+
+/**
  * \brief Vitesse de mouvement du sprite
  */
 #define VITESSE 5
@@ -35,6 +40,11 @@
 
 #define SHIP_SIZE 32
 
+/**
+ * \brief Distance entre le missile et le vaisseau 
+ */
+
+#define DISTANCE 1.7
 
 /**
  * \brief Taille du missile
@@ -50,8 +60,9 @@
 
 struct textures_s{
     SDL_Texture* background; /*!< Texture liée à l'image du fond de l'écran. */
-    SDL_Texture* vaisseau ; /*!< Texture liée a l'image du vaisseau */
-    SDL_Texture* ennemi ; /*!< Texture liée a l'image d'ennemi */
+    SDL_Texture* vaisseau; /*!< Texture liée a l'image du vaisseau */
+    SDL_Texture* ennemi; /*!< Texture liée a l'image d'ennemi */
+    SDL_Texture* missile; /*!< Texture liée a l'image du missile*/
 };
 
 
@@ -70,6 +81,7 @@ struct sprite_s{
     int h; /*!< height */
     int w; /*!< width */
     int vitesse; /* vitesse verticale*/
+    int is_visible; /* visibilité*/
 };
 
 /**
@@ -84,6 +96,7 @@ typedef struct sprite_s sprite_t;
 struct world_s{
     sprite_t vaisseau; /*!< champ qui correspond au vaisseau */
     sprite_t ennemi; /*!< champ qui correspond au vaisseau */
+    sprite_t missile; /*!< champ qui correspond au missile */
     int gameover; /*!< Champ indiquant si l'on est à la fin du jeu */
 
 };
@@ -104,6 +117,7 @@ typedef struct world_s world_t;
 *\param w width
 *\param h height
 *\param v vitesse de mouvement
+*\param is_visible qui gère la visibilité d'un sprite
 */
 void init_sprite(sprite_t *sprite, int x, int y, int w, int h, int v){
     sprite->x = x;
@@ -111,7 +125,26 @@ void init_sprite(sprite_t *sprite, int x, int y, int w, int h, int v){
     sprite->w = w;
     sprite->h = h;
     sprite->vitesse = v;
+    sprite->is_visible = 1;
+   
 }
+
+/**
+ * \brief La fonction qui affiche un sprite
+ * \param sprite un champ
+ */
+void set_visible(sprite_t* sprite){
+    sprite->is_visible = 1;
+ }
+
+ /**
+ * \brief La fonction qui masque un sprite
+ * \param sprite un champ
+ */
+void set_invisible(sprite_t* sprite){
+    sprite->is_visible = 0;
+ }
+
 
 /**
 *\brief foction qui gère l'affichage du sprite
@@ -122,6 +155,7 @@ void print_sprite(sprite_t *sprite){
     printf("l'abscisse de sprite est %d et l'ordonée est %d \n",sprite->x,sprite->y);
     printf("l'hauteur du sprite est %d et la largeur du sprite est %d \n",sprite->h,sprite->w);
     printf("la vitesse du sprite est %d \n", sprite->vitesse);
+    printf("\n");
 
 }
 
@@ -132,10 +166,14 @@ void print_sprite(sprite_t *sprite){
 
 
 void init_data(world_t * world){
-    
-    init_sprite( &(world->vaisseau) ,SCREEN_WIDTH/2 - SHIP_SIZE/2,SCREEN_HEIGHT - SHIP_SIZE -SHIP_SIZE/2 , SHIP_SIZE,SHIP_SIZE, 0) ;
+    init_sprite( &(world->vaisseau) ,SCREEN_WIDTH/2 - SHIP_SIZE/2,SCREEN_HEIGHT - SHIP_SIZE -SHIP_SIZE/2 , SHIP_SIZE,SHIP_SIZE, 0 );
     print_sprite(&(world->vaisseau));
     init_sprite(&(world->ennemi),SCREEN_WIDTH/2 - SHIP_SIZE/2,SCREEN_HEIGHT - SCREEN_HEIGHT + SHIP_SIZE - SHIP_SIZE/2,SHIP_SIZE,SHIP_SIZE,ENEMY_SPEED);
+    print_sprite(&(world->ennemi));
+    init_sprite( &(world->missile) ,SCREEN_WIDTH/2 - MISSILE_SIZE/2,SCREEN_HEIGHT - (DISTANCE * SHIP_SIZE) - MISSILE_SIZE/2 , MISSILE_SIZE,MISSILE_SIZE, MISSLE_SPEED) ;
+    print_sprite(&(world->missile));
+    set_invisible(&(world->missile));
+    
 
     world->gameover = 0;
     
@@ -176,6 +214,11 @@ int is_game_over(world_t *world){
 void update_data(world_t *world){
     /* Déplacement de l'ennemi */
     world->ennemi.y = world->ennemi.y + ENEMY_SPEED;
+    print_sprite(&(world->ennemi));
+
+    /*Deplacement du missile*/
+    world->missile.y = world->missile.y - MISSLE_SPEED;
+    print_sprite(&(world->missile));
 }
 
 
@@ -196,23 +239,35 @@ void handle_events(SDL_Event *event,world_t *world){
             world->gameover = 1;
         }
        
-         //si une touche est appuyée
-         if(event->type == SDL_KEYDOWN){
-             //si la touche appuyée est 'D'
-             if(event->key.keysym.sym == SDLK_d){
-                 printf("La touche D est appuyée\n");
-              }
-         }
-          if(event->key.keysym.sym == SDLK_LEFT && (world->vaisseau.x - 6) > 0){
-                 printf("Déplacement vers la gauche\n");
-                 world->vaisseau.x = world->vaisseau.x - VITESSE;
-                 print_sprite(&(world->vaisseau));
-              }
-              if(event->key.keysym.sym == SDLK_RIGHT && ((SCREEN_WIDTH - 36) - world->vaisseau.x ) > 0){
-                 printf("Déplacement vers le droite\n");
-                 world->vaisseau.x = world->vaisseau.x  + VITESSE;
-                 print_sprite(&(world->vaisseau));
-              }
+        //si une touche est appuyée
+        if(event->type == SDL_KEYDOWN){
+            //si la touche appuyée est 'D'
+            if(event->key.keysym.sym == SDLK_d){
+                printf("La touche D est appuyée\n");
+            }
+        }
+        if(event->key.keysym.sym == SDLK_LEFT && (world->vaisseau.x - 6) > 0){
+            printf("Déplacement vers la gauche\n");
+            world->vaisseau.x = world->vaisseau.x - VITESSE;
+            print_sprite(&(world->vaisseau));
+            }
+        if(event->key.keysym.sym == SDLK_RIGHT && ((SCREEN_WIDTH - 36) - world->vaisseau.x ) > 0){
+            printf("Déplacement vers le droite\n");
+            world->vaisseau.x = world->vaisseau.x  + VITESSE;
+            print_sprite(&(world->vaisseau));
+        }
+        if(event->key.keysym.sym == SDLK_SPACE){
+            printf("Affichage du missile\n");
+            world->missile.x =  world->vaisseau.x + SHIP_SIZE/2 - MISSILE_SIZE/2 ;
+            world->missile.y = world->vaisseau.y - SHIP_SIZE/2 ;
+            world->missile.is_visible = 1;
+            print_sprite(&(world->missile));
+        }
+        if(event->key.keysym.sym == SDLK_ESCAPE){
+            printf("Esc appuyé, FIN DU JEU\n");
+            world->gameover = 1;
+        }
+
 
     }
 }
@@ -227,6 +282,7 @@ void clean_textures(textures_t *textures){
     clean_texture(textures->background);
     clean_texture(textures->vaisseau);
     clean_texture(textures->ennemi);
+    clean_texture(textures->missile);
 }
 
 
@@ -241,6 +297,7 @@ void  init_textures(SDL_Renderer *renderer, textures_t *textures){
     textures->background = load_image( "ressources/space-background.bmp",renderer);
     textures->vaisseau = load_image( "ressources/spaceship.bmp",renderer);
     textures->ennemi = load_image( "ressources/enemy.bmp",renderer);
+    textures->missile = load_image( "ressources/missile.bmp",renderer);
     
 }
 
@@ -264,8 +321,9 @@ void apply_background(SDL_Renderer *renderer, textures_t *textures){
 *\param sprite le vaisseau
 */
 void apply_sprite(SDL_Renderer *renderer, SDL_Texture *texture, sprite_t *sprite){
-    apply_texture(texture,renderer,sprite->x,sprite->y);
-
+    if (sprite->is_visible){
+        apply_texture(texture,renderer,sprite->x,sprite->y);
+    }
 }
 
 
@@ -291,6 +349,9 @@ void refresh_graphics(SDL_Renderer *renderer, world_t *world,textures_t *texture
 
     //affichage d'ennemi
     apply_sprite(renderer,textures->ennemi,&(world->ennemi));
+
+     //affichage du missile
+    apply_sprite(renderer,textures->missile,&(world->missile));
     
     // on met à jour l'écran
     update_screen(renderer);

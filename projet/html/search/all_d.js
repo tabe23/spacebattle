@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['update_5fdata_36',['update_data',['../main_8c.html#a6c91f82a5ece8b14628159353390adf4',1,'main.c']]],
-  ['update_5fscreen_37',['update_screen',['../sdl2-light_8c.html#adaf353d9ae01b52dd37cd0adf2d5c9ee',1,'sdl2-light.c']]]
+  ['textures_5fs_39',['textures_s',['../structtextures__s.html',1,'']]],
+  ['textures_5ft_40',['textures_t',['../main_8c.html#ae642a1d3f0220525d958c1723e5a6c6c',1,'main.c']]]
 ];

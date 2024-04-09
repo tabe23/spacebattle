@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.20 (TeX Live 2019/Debian) (preloaded format=pdflatex 2023.7.19)  9 APR 2024 13:09
+This is pdfTeX, Version 3.14159265-2.6-1.40.20 (TeX Live 2019/Debian) (preloaded format=pdflatex 2023.7.19)  9 APR 2024 15:25
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -898,23 +898,23 @@ Chapter 3.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
 (Font)              scaled to size 10.79993pt on input line 8.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 7.19995pt on input line 32.
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 32
+(Font)              scaled to size 7.19995pt on input line 35.
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 35
 .
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
-) [5]) (./structtextures__s.tex) (./structworld__s.tex [6] <./structworld__s__c
+) [5]) (./structtextures__s.tex [6]) (./structworld__s.tex <./structworld__s__c
 oll__graph.pdf
 
 pdfTeX warning: pdflatex (file ./structworld__s__coll__graph.pdf): PDF inclusio
 n: multiple pdfs with page group included in a single page
 >
-<structworld__s__coll__graph.pdf, id=355, 155.58125pt x 178.6675pt>
+<structworld__s__coll__graph.pdf, id=378, 152.57pt x 189.70876pt>
 File: structworld__s__coll__graph.pdf Graphic file (type pdf)
 <use structworld__s__coll__graph.pdf>
-Package pdftex.def Info: structworld__s__coll__graph.pdf  used on input line 14
+Package pdftex.def Info: structworld__s__coll__graph.pdf  used on input line 15
 .
-(pdftex.def)             Requested size: 155.0pt x 178.00185pt.
+(pdftex.def)             Requested size: 152.0pt x 189.00775pt.
  [7]) [8]
 Chapter 4.
 (./main_8c.tex <./main_8c__incl.pdf
@@ -922,7 +922,7 @@ Chapter 4.
 pdfTeX warning: pdflatex (file ./main_8c__incl.pdf): PDF inclusion: multiple pd
 fs with page group included in a single page
 >
-<main_8c__incl.pdf, id=386, 152.57pt x 212.795pt>
+<main_8c__incl.pdf, id=413, 152.57pt x 212.795pt>
 File: main_8c__incl.pdf Graphic file (type pdf)
 <use main_8c__incl.pdf>
 Package pdftex.def Info: main_8c__incl.pdf  used on input line 13.
@@ -939,82 +939,95 @@ LaTeX Font Info:    Font shape `TS1/phv/m/sl' will be
 (Font)              scaled to size 8.09995pt on input line 20.
  [9
 
-]
+] [10]
 LaTeX Font Info:    Font shape `T1/phv/m/it' in size <7> not available
-(Font)              Font shape `T1/phv/m/sl' tried instead on input line 86.
+(Font)              Font shape `T1/phv/m/sl' tried instead on input line 96.
 LaTeX Font Info:    Font shape `T1/phv/m/sl' will be
-(Font)              scaled to size 6.29996pt on input line 86.
- [10]
+(Font)              scaled to size 6.29996pt on input line 96.
 LaTeX Font Info:    Font shape `T1/phv/bc/n' will be
-(Font)              scaled to size 8.99994pt on input line 97.
+(Font)              scaled to size 8.99994pt on input line 107.
 
-Underfull \hbox (badness 10000) detected at line 97
+Underfull \hbox (badness 10000) detected at line 107
 [][][]
  []
 
 
-Underfull \hbox (badness 10000) detected at line 100
+Underfull \hbox (badness 10000) detected at line 110
 [][][]
  []
 
 
-Underfull \hbox (badness 10000) detected at line 103
+Underfull \hbox (badness 10000) detected at line 113
 [][][]
  []
 
 LaTeX Font Info:    Font shape `T1/pcr/m/it' in size <8> not available
-(Font)              Font shape `T1/pcr/m/sl' tried instead on input line 113.
-[11] [12] [13] [14]
-Underfull \hbox (badness 10000) detected at line 307
+(Font)              Font shape `T1/pcr/m/sl' tried instead on input line 123.
+
+Overfull \vbox (21.9174pt too high) has occurred while \output is active []
+
+
+[11]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [12]
+[13]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [14]
+Underfull \hbox (badness 10000) detected at line 319
 [][][]
  []
 
-[15]) (./sdl2-light_8c.tex <./sdl2-light_8c__incl.pdf
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [15])
+(./sdl2-light_8c.tex <./sdl2-light_8c__incl.pdf
 
 pdfTeX warning: pdflatex (file ./sdl2-light_8c__incl.pdf): PDF inclusion: multi
 ple pdfs with page group included in a single page
 >
-<sdl2-light_8c__incl.pdf, id=534, 293.095pt x 212.795pt>
+<sdl2-light_8c__incl.pdf, id=573, 373.395pt x 212.795pt>
 File: sdl2-light_8c__incl.pdf Graphic file (type pdf)
 <use sdl2-light_8c__incl.pdf>
-Package pdftex.def Info: sdl2-light_8c__incl.pdf  used on input line 15.
-(pdftex.def)             Requested size: 292.0pt x 211.99895pt.
+Package pdftex.def Info: sdl2-light_8c__incl.pdf  used on input line 17.
+(pdftex.def)             Requested size: 350.0pt x 199.47208pt.
  [16]
-Underfull \hbox (badness 10000) detected at line 42
+Underfull \hbox (badness 10000) detected at line 44
 [][][]
  []
 
 
-Underfull \hbox (badness 10000) detected at line 45
+Underfull \hbox (badness 10000) detected at line 47
 [][][]
  []
 
 
-Underfull \hbox (badness 10000) detected at line 48
+Underfull \hbox (badness 10000) detected at line 50
 [][][]
  []
 
 [17]
-Overfull \vbox (15.5144pt too high) has occurred while \output is active []
+Overfull \vbox (8.07802pt too high) has occurred while \output is active []
 
 
 [18]
-Underfull \hbox (badness 10000) detected at line 143
+Underfull \hbox (badness 10000) detected at line 145
 [][][]
  []
 
 
-Underfull \hbox (badness 10000) detected at line 163
+Overfull \vbox (21.13068pt too high) has occurred while \output is active []
+
+
+[19]
+Underfull \hbox (badness 10000) detected at line 165
 [][][]
  []
 
+) [20] (./refman.ind [21
 
-Overfull \vbox (3.639pt too high) has occurred while \output is active []
-
- [19])
-[20
-
-] (./refman.ind [21
 
 
 ] [22
@@ -1026,20 +1039,20 @@ Package atveryend Info: Empty hook `AfterLastShipout' on input line 195.
 Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 195.
 Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 195.
 Package rerunfilecheck Info: File `refman.out' has not changed.
-(rerunfilecheck)             Checksum: 07831C85F0321DEAD0E940C58938ADF4;9569.
+(rerunfilecheck)             Checksum: 76F99A3CDAED49C33C955E123BCA9629;10269.
 
 
 LaTeX Warning: There were undefined references.
 
  ) 
 Here is how much of TeX's memory you used:
- 16758 strings out of 481239
- 245224 string characters out of 5920377
- 530610 words of memory out of 5000000
- 31538 multiletter control sequences out of 15000+600000
+ 16786 strings out of 481239
+ 246097 string characters out of 5920377
+ 530830 words of memory out of 5000000
+ 31553 multiletter control sequences out of 15000+600000
  589627 words of font info for 92 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 55i,16n,96p,938b,627s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 55i,15n,96p,938b,567s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}</usr/share/texliv
 e/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texm
 f-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist
@@ -1049,10 +1062,10 @@ rier/ucrro8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvb8a
 .pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvb8ac.pfb></usr/
 share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/share/texliv
 e/texmf-dist/fonts/type1/urw/helvetic/uhvro8a.pfb>
-Output written on refman.pdf (26 pages, 143612 bytes).
+Output written on refman.pdf (26 pages, 146417 bytes).
 PDF statistics:
- 737 PDF objects out of 1000 (max. 8388607)
- 681 compressed objects within 7 object streams
- 159 named destinations out of 1000 (max. 500000)
- 448 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 789 PDF objects out of 1000 (max. 8388607)
+ 732 compressed objects within 8 object streams
+ 172 named destinations out of 1000 (max. 500000)
+ 480 words of extra memory for PDF output out of 10000 (max. 10000000)
 

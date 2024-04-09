@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['main_22',['main',['../main_8c.html#a700a0caa5b70a06d1064e576f9f3cf65',1,'main.c']]],
-  ['main_2ec_23',['main.c',['../main_8c.html',1,'']]],
-  ['missile_5fsize_24',['MISSILE_SIZE',['../main_8c.html#a2114f408e3a4cba5116b29531d8a6f45',1,'main.c']]]
+  ['load_5fimage_22',['load_image',['../sdl2-light_8c.html#a85a3dc2aec2bf7ee942b5761ed9e4b35',1,'sdl2-light.c']]]
 ];

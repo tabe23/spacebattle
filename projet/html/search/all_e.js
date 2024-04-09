@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['vaisseau_38',['vaisseau',['../structtextures__s.html#aa0061f7ca74c08f30824d71795455c88',1,'textures_s::vaisseau()'],['../structworld__s.html#a3911065b6b0167b0cd6c67d2d5f369ed',1,'world_s::vaisseau()']]],
-  ['vitesse_39',['VITESSE',['../main_8c.html#a01bb5f060b3487835f42c74e5267e498',1,'main.c']]]
+  ['update_5fdata_41',['update_data',['../main_8c.html#a6c91f82a5ece8b14628159353390adf4',1,'main.c']]],
+  ['update_5fscreen_42',['update_screen',['../sdl2-light_8c.html#adaf353d9ae01b52dd37cd0adf2d5c9ee',1,'sdl2-light.c']]]
 ];

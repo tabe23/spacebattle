@@ -3,9 +3,9 @@
   \item {apply\_background}
     \subitem {main.c}, \hyperpage{11}
   \item {apply\_sprite}
-    \subitem {main.c}, \hyperpage{11}
+    \subitem {main.c}, \hyperpage{12}
   \item {apply\_texture}
-    \subitem {sdl2-\/light.c}, \hyperpage{17}
+    \subitem {sdl2-\/light.c}, \hyperpage{18}
 
   \indexspace
 
@@ -19,19 +19,19 @@
   \item {clean\_data}
     \subitem {main.c}, \hyperpage{12}
   \item {clean\_sdl}
-    \subitem {sdl2-\/light.c}, \hyperpage{17}
+    \subitem {sdl2-\/light.c}, \hyperpage{18}
   \item {clean\_texture}
     \subitem {sdl2-\/light.c}, \hyperpage{18}
   \item {clean\_textures}
-    \subitem {main.c}, \hyperpage{12}
+    \subitem {main.c}, \hyperpage{13}
   \item {clear\_renderer}
-    \subitem {sdl2-\/light.c}, \hyperpage{18}
+    \subitem {sdl2-\/light.c}, \hyperpage{19}
 
   \indexspace
 
   \item {ennemi}
     \subitem {textures\_s}, \hyperpage{6}
-    \subitem {world\_s}, \hyperpage{7}
+    \subitem {world\_s}, \hyperpage{8}
 
   \indexspace
 
@@ -52,13 +52,13 @@
   \item {init\_data}
     \subitem {main.c}, \hyperpage{13}
   \item {init\_sdl}
-    \subitem {sdl2-\/light.c}, \hyperpage{18}
+    \subitem {sdl2-\/light.c}, \hyperpage{19}
   \item {init\_sprite}
     \subitem {main.c}, \hyperpage{14}
   \item {init\_textures}
     \subitem {main.c}, \hyperpage{14}
   \item {is\_game\_over}
-    \subitem {main.c}, \hyperpage{14}
+    \subitem {main.c}, \hyperpage{15}
 
   \indexspace
 
@@ -69,24 +69,29 @@
 
   \item {main.c}, \hyperpage{9}
     \subitem {apply\_background}, \hyperpage{11}
-    \subitem {apply\_sprite}, \hyperpage{11}
+    \subitem {apply\_sprite}, \hyperpage{12}
     \subitem {clean}, \hyperpage{12}
     \subitem {clean\_data}, \hyperpage{12}
-    \subitem {clean\_textures}, \hyperpage{12}
+    \subitem {clean\_textures}, \hyperpage{13}
     \subitem {handle\_events}, \hyperpage{13}
     \subitem {init}, \hyperpage{13}
     \subitem {init\_data}, \hyperpage{13}
     \subitem {init\_sprite}, \hyperpage{14}
     \subitem {init\_textures}, \hyperpage{14}
-    \subitem {is\_game\_over}, \hyperpage{14}
+    \subitem {is\_game\_over}, \hyperpage{15}
     \subitem {print\_sprite}, \hyperpage{15}
     \subitem {refresh\_graphics}, \hyperpage{15}
-    \subitem {update\_data}, \hyperpage{15}
+    \subitem {set\_invisible}, \hyperpage{16}
+    \subitem {set\_visible}, \hyperpage{16}
+    \subitem {update\_data}, \hyperpage{16}
+  \item {missile}
+    \subitem {textures\_s}, \hyperpage{7}
+    \subitem {world\_s}, \hyperpage{8}
 
   \indexspace
 
   \item {pause}
-    \subitem {sdl2-\/light.c}, \hyperpage{19}
+    \subitem {sdl2-\/light.c}, \hyperpage{20}
   \item {print\_sprite}
     \subitem {main.c}, \hyperpage{15}
 
@@ -98,14 +103,18 @@
   \indexspace
 
   \item {sdl2-\/light.c}, \hyperpage{16}
-    \subitem {apply\_texture}, \hyperpage{17}
-    \subitem {clean\_sdl}, \hyperpage{17}
+    \subitem {apply\_texture}, \hyperpage{18}
+    \subitem {clean\_sdl}, \hyperpage{18}
     \subitem {clean\_texture}, \hyperpage{18}
-    \subitem {clear\_renderer}, \hyperpage{18}
-    \subitem {init\_sdl}, \hyperpage{18}
+    \subitem {clear\_renderer}, \hyperpage{19}
+    \subitem {init\_sdl}, \hyperpage{19}
     \subitem {load\_image}, \hyperpage{19}
-    \subitem {pause}, \hyperpage{19}
-    \subitem {update\_screen}, \hyperpage{19}
+    \subitem {pause}, \hyperpage{20}
+    \subitem {update\_screen}, \hyperpage{20}
+  \item {set\_invisible}
+    \subitem {main.c}, \hyperpage{16}
+  \item {set\_visible}
+    \subitem {main.c}, \hyperpage{16}
   \item {sprite\_s}, \hyperpage{5}
     \subitem {h}, \hyperpage{5}
     \subitem {w}, \hyperpage{5}
@@ -117,19 +126,20 @@
   \item {textures\_s}, \hyperpage{6}
     \subitem {background}, \hyperpage{6}
     \subitem {ennemi}, \hyperpage{6}
-    \subitem {vaisseau}, \hyperpage{6}
+    \subitem {missile}, \hyperpage{7}
+    \subitem {vaisseau}, \hyperpage{7}
 
   \indexspace
 
   \item {update\_data}
-    \subitem {main.c}, \hyperpage{15}
+    \subitem {main.c}, \hyperpage{16}
   \item {update\_screen}
-    \subitem {sdl2-\/light.c}, \hyperpage{19}
+    \subitem {sdl2-\/light.c}, \hyperpage{20}
 
   \indexspace
 
   \item {vaisseau}
-    \subitem {textures\_s}, \hyperpage{6}
+    \subitem {textures\_s}, \hyperpage{7}
     \subitem {world\_s}, \hyperpage{8}
 
   \indexspace
@@ -137,8 +147,9 @@
   \item {w}
     \subitem {sprite\_s}, \hyperpage{5}
   \item {world\_s}, \hyperpage{7}
-    \subitem {ennemi}, \hyperpage{7}
+    \subitem {ennemi}, \hyperpage{8}
     \subitem {gameover}, \hyperpage{8}
+    \subitem {missile}, \hyperpage{8}
     \subitem {vaisseau}, \hyperpage{8}
 
   \indexspace

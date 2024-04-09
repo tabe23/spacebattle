@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['enemy_5fspeed_84',['ENEMY_SPEED',['../main_8c.html#a918e3124d6f55628dce6a99d2a615be6',1,'main.c']]]
+  ['distance_92',['DISTANCE',['../main_8c.html#a9d41d147039787c25d6631b276ab4330',1,'main.c']]]
 ];

@@ -25,6 +25,11 @@
 #define VITESSE 5
 
 /**
+ * \brief Vitesse de mouvement d'ennemi'
+ */
+#define ENEMY_SPEED 2
+
+/**
  * \brief Taille d'un vaisseau
  */
 
@@ -45,7 +50,8 @@
 
 struct textures_s{
     SDL_Texture* background; /*!< Texture liée à l'image du fond de l'écran. */
-    SDL_Texture* vaisseau ; /*!< Texture liée au vaisseau */
+    SDL_Texture* vaisseau ; /*!< Texture liée a l'image du vaisseau */
+    SDL_Texture* ennemi ; /*!< Texture liée a l'image d'ennemi */
 };
 
 
@@ -77,7 +83,7 @@ typedef struct sprite_s sprite_t;
 
 struct world_s{
     sprite_t vaisseau; /*!< champ qui correspond au vaisseau */
-    
+    sprite_t ennemi; /*!< champ qui correspond au vaisseau */
     int gameover; /*!< Champ indiquant si l'on est à la fin du jeu */
 
 };
@@ -129,6 +135,7 @@ void init_data(world_t * world){
     
     init_sprite( &(world->vaisseau) ,SCREEN_WIDTH/2 - SHIP_SIZE/2,SCREEN_HEIGHT - SHIP_SIZE -SHIP_SIZE/2 , SHIP_SIZE,SHIP_SIZE, 0) ;
     print_sprite(&(world->vaisseau));
+    init_sprite(&(world->ennemi),SCREEN_WIDTH/2 - SHIP_SIZE/2,SCREEN_HEIGHT - SCREEN_HEIGHT + SHIP_SIZE - SHIP_SIZE/2,SHIP_SIZE,SHIP_SIZE,ENEMY_SPEED);
 
     world->gameover = 0;
     
@@ -167,7 +174,8 @@ int is_game_over(world_t *world){
  */
 
 void update_data(world_t *world){
-    /* A COMPLETER */
+    /* Déplacement de l'ennemi */
+    world->ennemi.y = world->ennemi.y + ENEMY_SPEED;
 }
 
 
@@ -218,6 +226,7 @@ void handle_events(SDL_Event *event,world_t *world){
 void clean_textures(textures_t *textures){
     clean_texture(textures->background);
     clean_texture(textures->vaisseau);
+    clean_texture(textures->ennemi);
 }
 
 
@@ -231,6 +240,7 @@ void clean_textures(textures_t *textures){
 void  init_textures(SDL_Renderer *renderer, textures_t *textures){
     textures->background = load_image( "ressources/space-background.bmp",renderer);
     textures->vaisseau = load_image( "ressources/spaceship.bmp",renderer);
+    textures->ennemi = load_image( "ressources/enemy.bmp",renderer);
     
 }
 
@@ -276,8 +286,11 @@ void refresh_graphics(SDL_Renderer *renderer, world_t *world,textures_t *texture
     //application des textures dans le renderer
     apply_background(renderer, textures);
     
-    //onaffichage du vaisseau
+    //affichage du vaisseau
     apply_sprite(renderer,textures->vaisseau,&(world->vaisseau));
+
+    //affichage d'ennemi
+    apply_sprite(renderer,textures->ennemi,&(world->ennemi));
     
     // on met à jour l'écran
     update_screen(renderer);

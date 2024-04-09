@@ -1,5 +1,9 @@
 var searchData=
 [
-  ['textures_5fs_32',['textures_s',['../structtextures__s.html',1,'']]],
-  ['textures_5ft_33',['textures_t',['../main_8c.html#ae642a1d3f0220525d958c1723e5a6c6c',1,'main.c']]]
+  ['screen_5fheight_28',['SCREEN_HEIGHT',['../main_8c.html#a6974d08a74da681b3957b2fead2608b8',1,'main.c']]],
+  ['screen_5fwidth_29',['SCREEN_WIDTH',['../main_8c.html#a2cd109632a6dcccaa80b43561b1ab700',1,'main.c']]],
+  ['sdl2_2dlight_2ec_30',['sdl2-light.c',['../sdl2-light_8c.html',1,'']]],
+  ['ship_5fsize_31',['SHIP_SIZE',['../main_8c.html#acdcd3f5ea90cace068825537fe274dbe',1,'main.c']]],
+  ['sprite_5fs_32',['sprite_s',['../structsprite__s.html',1,'']]],
+  ['sprite_5ft_33',['sprite_t',['../main_8c.html#a5371414b10358aeda7c6bcec8196342f',1,'main.c']]]
 ];

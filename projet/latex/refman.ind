@@ -29,8 +29,14 @@
 
   \indexspace
 
-  \item {gameover}
+  \item {ennemi}
+    \subitem {textures\_s}, \hyperpage{6}
     \subitem {world\_s}, \hyperpage{7}
+
+  \indexspace
+
+  \item {gameover}
+    \subitem {world\_s}, \hyperpage{8}
 
   \indexspace
 
@@ -110,6 +116,7 @@
 
   \item {textures\_s}, \hyperpage{6}
     \subitem {background}, \hyperpage{6}
+    \subitem {ennemi}, \hyperpage{6}
     \subitem {vaisseau}, \hyperpage{6}
 
   \indexspace
@@ -123,15 +130,16 @@
 
   \item {vaisseau}
     \subitem {textures\_s}, \hyperpage{6}
-    \subitem {world\_s}, \hyperpage{7}
+    \subitem {world\_s}, \hyperpage{8}
 
   \indexspace
 
   \item {w}
     \subitem {sprite\_s}, \hyperpage{5}
   \item {world\_s}, \hyperpage{7}
-    \subitem {gameover}, \hyperpage{7}
-    \subitem {vaisseau}, \hyperpage{7}
+    \subitem {ennemi}, \hyperpage{7}
+    \subitem {gameover}, \hyperpage{8}
+    \subitem {vaisseau}, \hyperpage{8}
 
   \indexspace
 

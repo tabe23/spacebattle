@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['gameover_72',['gameover',['../structworld__s.html#a693aa82d082fe3467969094559b9bc0f',1,'world_s']]]
+  ['ennemi_74',['ennemi',['../structtextures__s.html#a2fe2c0798c27a0e66258da0a95c52abb',1,'textures_s::ennemi()'],['../structworld__s.html#a80013f2bda2ed807723dcd4e3dc21f14',1,'world_s::ennemi()']]]
 ];

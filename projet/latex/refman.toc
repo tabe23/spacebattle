@@ -15,12 +15,14 @@
 \contentsline {subsection}{\numberline {3.2.1}Detailed Description}{6}{subsection.3.2.1}%
 \contentsline {subsection}{\numberline {3.2.2}Member Data Documentation}{6}{subsection.3.2.2}%
 \contentsline {subsubsection}{\numberline {3.2.2.1}background}{6}{subsubsection.3.2.2.1}%
-\contentsline {subsubsection}{\numberline {3.2.2.2}vaisseau}{7}{subsubsection.3.2.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.2.2}ennemi}{6}{subsubsection.3.2.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.2.3}vaisseau}{7}{subsubsection.3.2.2.3}%
 \contentsline {section}{\numberline {3.3}world\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}s Struct Reference}{7}{section.3.3}%
 \contentsline {subsection}{\numberline {3.3.1}Detailed Description}{7}{subsection.3.3.1}%
 \contentsline {subsection}{\numberline {3.3.2}Member Data Documentation}{7}{subsection.3.3.2}%
-\contentsline {subsubsection}{\numberline {3.3.2.1}gameover}{7}{subsubsection.3.3.2.1}%
-\contentsline {subsubsection}{\numberline {3.3.2.2}vaisseau}{8}{subsubsection.3.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.3.2.1}ennemi}{8}{subsubsection.3.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.3.2.2}gameover}{8}{subsubsection.3.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.3.2.3}vaisseau}{8}{subsubsection.3.3.2.3}%
 \contentsline {chapter}{\numberline {4}File Documentation}{9}{chapter.4}%
 \contentsline {section}{\numberline {4.1}main.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c File Reference}{9}{section.4.1}%
 \contentsline {subsection}{\numberline {4.1.1}Detailed Description}{11}{subsection.4.1.1}%

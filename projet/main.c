@@ -7,51 +7,7 @@
  */
 
 #include "sdl2-light.h"
-
-
-/**
- * \brief Largeur de l'écran de jeu
- */
-#define SCREEN_WIDTH 300
-
-/**
- * \brief Hauteur de l'écran de jeu
- */
-#define SCREEN_HEIGHT 480
-
-/**
- * \brief Vitesse du missile
- */
-#define MISSLE_SPEED 10
-
-/**
- * \brief Vitesse de mouvement du sprite
- */
-#define VITESSE 5
-
-/**
- * \brief Vitesse de mouvement d'ennemi'
- */
-#define ENEMY_SPEED 2
-
-/**
- * \brief Taille d'un vaisseau
- */
-
-#define SHIP_SIZE 32
-
-/**
- * \brief Distance entre le missile et le vaisseau 
- */
-
-#define DISTANCE 1.7
-
-/**
- * \brief Taille du missile
-*/
-
-#define MISSILE_SIZE 8
-
+#include "data.h"
 
 
 /**

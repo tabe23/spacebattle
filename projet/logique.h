@@ -1,0 +1,50 @@
+/**
+ * \file logique.h
+ * \brief Programme contenant l'en tête de la partie logique du jeu
+ * \author TABE Manuel
+ * \version 1.0
+ * \date 09 avril 2024
+ */
+
+ #ifndef LOGIQUE_H
+ #define LOGIQUE_H
+
+/**
+ *@brief Répresentation pour stocker un vaisseau
+*/
+struct sprite_s{
+    int x; /*!< abscisee */
+    int y; /*!< ordonée */
+    int h; /*!< height */
+    int w; /*!< width */
+    int vitesse; /* vitesse verticale*/
+    int is_visible; /* visibilité*/
+};
+
+/**
+ *\brief Type qui correspond au données d'un sprite du jeu
+*/
+typedef struct sprite_s sprite_t;
+
+/**
+ * \brief Représentation du monde du jeu
+*/
+
+struct world_s{
+    sprite_t vaisseau; /*!< champ qui correspond au vaisseau */
+    sprite_t ennemi; /*!< champ qui correspond au vaisseau */
+    sprite_t missile; /*!< champ qui correspond au missile */
+    int gameover; /*!< Champ indiquant si l'on est à la fin du jeu */
+
+};
+
+/**
+ * \brief Type qui correspond aux données du monde
+ */
+
+typedef struct world_s world_t;
+
+
+
+
+ #endif //LOGIQUE_H

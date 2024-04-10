@@ -17,7 +17,6 @@
  *  \brief programme principal qui implémente la boucle du jeu
  */
 
-
 int main( int argc, char* args[] )
 {
     SDL_Event event;

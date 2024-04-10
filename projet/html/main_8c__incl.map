@@ -1,5 +1,8 @@
 <map id="main.c" name="main.c">
-<area shape="rect" id="node1" title="Programme principal initial du niveau 1." alt="" coords="20,5,87,32"/>
-<area shape="rect" id="node2" href="$sdl2-light_8h_source.html" title=" " alt="" coords="6,80,101,107"/>
-<area shape="rect" id="node3" title=" " alt="" coords="5,155,101,181"/>
+<area shape="rect" id="node1" title="Programme principal initial du jeu." alt="" coords="137,5,204,32"/>
+<area shape="rect" id="node2" href="$sdl2-light_8h_source.html" title=" " alt="" coords="6,155,101,181"/>
+<area shape="rect" id="node4" href="$data_8h.html" title="Toutes les constantes pour le jeu." alt="" coords="130,155,193,181"/>
+<area shape="rect" id="node5" href="$graphique_8h.html" title="Programme contenant l&#39;en tête de la partie graphique du jeu." alt="" coords="79,80,177,107"/>
+<area shape="rect" id="node6" href="$logique_8h.html" title="Programme contenant l&#39;en tête de la partie logique du jeu." alt="" coords="220,155,303,181"/>
+<area shape="rect" id="node3" title=" " alt="" coords="5,229,101,256"/>
 </map>

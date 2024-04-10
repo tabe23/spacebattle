@@ -44,6 +44,17 @@ struct world_s{
 
 typedef struct world_s world_t;
 
+void init_sprite(sprite_t *sprite, int x, int y, int w, int h, int v);
+void set_visible(sprite_t* sprite);
+void set_invisible(sprite_t* sprite);
+void print_sprite(sprite_t *sprite);
+void init_data(world_t * world);
+void clean_data(world_t *world);
+int is_game_over(world_t *world);
+void update_data(world_t *world);
+void handle_events(SDL_Event *event,world_t *world);
+
+
 
 
 

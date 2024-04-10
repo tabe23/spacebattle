@@ -31,4 +31,13 @@ struct textures_s{
 typedef struct textures_s textures_t;
 
 
+void clean_textures(textures_t *textures);
+void  init_textures(SDL_Renderer *renderer, textures_t *textures);
+void apply_background(SDL_Renderer *renderer, textures_t *textures);
+void apply_sprite(SDL_Renderer *renderer, SDL_Texture *texture, sprite_t *sprite);
+void refresh_graphics(SDL_Renderer *renderer, world_t *world,textures_t *textures);
+void clean(SDL_Window *window, SDL_Renderer * renderer, textures_t *textures, world_t * world);
+void init(SDL_Window **window, SDL_Renderer ** renderer, textures_t *textures, world_t * world);
+
+
 #endif // GRAPHIQUE_H

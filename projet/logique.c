@@ -99,6 +99,36 @@ int is_game_over(world_t *world){
     return world->gameover;
 }
 
+/**
+*\brief fonction qui gère les dépassements de limites de lécran à gauche
+*\param sprite un sprite donné
+*/
+void depassement_gauche(sprite_t* sprite){
+    if (sprite->x < 0){
+        sprite->x = 0;
+    }
+}
+
+/**
+*\brief fonction qui gère les dépassements de limites de lécran à droite
+*\param sprite un sprite donné
+*/
+void depassement_droite(sprite_t* sprite){
+    if (sprite->x > SCREEN_WIDTH - SHIP_SIZE){
+        sprite->x = SCREEN_WIDTH - SHIP_SIZE;
+    }
+}
+
+/**
+*\brief fonction qui gère les dépassements de limites d'ennemi lécran en bas
+*\param sprite un sprite donné
+*/
+void depassement_bas_ennemi(sprite_t* sprite){
+    if (sprite->y > SCREEN_HEIGHT - SHIP_SIZE){
+        sprite->y = 0;
+    }
+}
+
 
 /**
  * \brief La fonction met à jour les données en tenant compte de la physique du monde
@@ -113,8 +143,16 @@ void update_data(world_t *world){
     /*Deplacement du missile*/
     world->missile.y = world->missile.y - MISSLE_SPEED;
     print_sprite(&(world->missile));
-}
 
+    /*blockage du dépassement à gauche*/
+    depassement_gauche(&(world->vaisseau));
+
+     /*blockage du dépassement à droite*/
+    depassement_droite(&(world->vaisseau));
+
+     /*blockage du dépassement d'ennemi en bas */
+    depassement_bas_ennemi(&(world->ennemi));
+}
 
 
 /**
@@ -140,12 +178,12 @@ void handle_events(SDL_Event *event,world_t *world){
                 printf("La touche D est appuyée\n");
             }
         }
-        if(event->key.keysym.sym == SDLK_LEFT && (world->vaisseau.x - 6) > 0){
+        if(event->key.keysym.sym == SDLK_LEFT ){
             printf("Déplacement vers la gauche\n");
             world->vaisseau.x = world->vaisseau.x - VITESSE;
             print_sprite(&(world->vaisseau));
             }
-        if(event->key.keysym.sym == SDLK_RIGHT && ((SCREEN_WIDTH - 36) - world->vaisseau.x ) > 0){
+        if(event->key.keysym.sym == SDLK_RIGHT){
             printf("Déplacement vers le droite\n");
             world->vaisseau.x = world->vaisseau.x  + VITESSE;
             print_sprite(&(world->vaisseau));

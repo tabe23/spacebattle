@@ -9,6 +9,8 @@
  #ifndef LOGIQUE_H
  #define LOGIQUE_H
 
+ #include "sdl2-light.h"
+
 /**
  *@brief Répresentation pour stocker un vaisseau
 */
@@ -49,6 +51,9 @@ void set_visible(sprite_t* sprite);
 void set_invisible(sprite_t* sprite);
 void print_sprite(sprite_t *sprite);
 void init_data(world_t * world);
+void depassement_gauche(sprite_t* sprite);
+void depassement_bas_ennemi(sprite_t* sprite);
+void depassement_droite(sprite_t* sprite);
 void clean_data(world_t *world);
 int is_game_over(world_t *world);
 void update_data(world_t *world);

@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['refresh_5fgraphics_85',['refresh_graphics',['../graphique_8c.html#ad463e9558ab20ad44fa6299593f251bc',1,'refresh_graphics(SDL_Renderer *renderer, world_t *world, textures_t *textures):&#160;graphique.c'],['../graphique_8h.html#ad463e9558ab20ad44fa6299593f251bc',1,'refresh_graphics(SDL_Renderer *renderer, world_t *world, textures_t *textures):&#160;graphique.c']]]
+  ['pause_96',['pause',['../sdl2-light_8c.html#a381e2d58c3d6a1f0fd8129bcc4726804',1,'sdl2-light.c']]],
+  ['print_5fsprite_97',['print_sprite',['../logique_8c.html#a242b29f702d42f06f3cdf3843ee7f930',1,'print_sprite(sprite_t *sprite):&#160;logique.c'],['../logique_8h.html#a242b29f702d42f06f3cdf3843ee7f930',1,'print_sprite(sprite_t *sprite):&#160;logique.c']]]
 ];

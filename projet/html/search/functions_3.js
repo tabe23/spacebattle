@@ -1,9 +1,4 @@
 var searchData=
 [
-  ['init_75',['init',['../graphique_8c.html#a9c0e87d6a96e4bb78e7ff9509498c713',1,'init(SDL_Window **window, SDL_Renderer **renderer, textures_t *textures, world_t *world):&#160;graphique.c'],['../graphique_8h.html#a9c0e87d6a96e4bb78e7ff9509498c713',1,'init(SDL_Window **window, SDL_Renderer **renderer, textures_t *textures, world_t *world):&#160;graphique.c']]],
-  ['init_5fdata_76',['init_data',['../logique_8c.html#a5676e72ded3c1a993c4c975ef9958288',1,'init_data(world_t *world):&#160;logique.c'],['../logique_8h.html#a5676e72ded3c1a993c4c975ef9958288',1,'init_data(world_t *world):&#160;logique.c']]],
-  ['init_5fsdl_77',['init_sdl',['../sdl2-light_8c.html#a7307299b4ef47feaa1a4e95341a04c7a',1,'sdl2-light.c']]],
-  ['init_5fsprite_78',['init_sprite',['../logique_8c.html#a39594cda0e77b288648df85ce4823dcd',1,'init_sprite(sprite_t *sprite, int x, int y, int w, int h, int v):&#160;logique.c'],['../logique_8h.html#a39594cda0e77b288648df85ce4823dcd',1,'init_sprite(sprite_t *sprite, int x, int y, int w, int h, int v):&#160;logique.c']]],
-  ['init_5ftextures_79',['init_textures',['../graphique_8c.html#a03798323fe88fdd815fa2cb29b79f972',1,'init_textures(SDL_Renderer *renderer, textures_t *textures):&#160;graphique.c'],['../graphique_8h.html#a03798323fe88fdd815fa2cb29b79f972',1,'init_textures(SDL_Renderer *renderer, textures_t *textures):&#160;graphique.c']]],
-  ['is_5fgame_5fover_80',['is_game_over',['../logique_8c.html#a87c51ee2e71f0707b7c964afc414f556',1,'is_game_over(world_t *world):&#160;logique.c'],['../logique_8h.html#a87c51ee2e71f0707b7c964afc414f556',1,'is_game_over(world_t *world):&#160;logique.c']]]
+  ['handle_5fevents_87',['handle_events',['../logique_8c.html#a947b9f8960b2202788f43c71fbaa9d67',1,'handle_events(SDL_Event *event, world_t *world):&#160;logique.c'],['../logique_8h.html#a947b9f8960b2202788f43c71fbaa9d67',1,'handle_events(SDL_Event *event, world_t *world):&#160;logique.c']]]
 ];

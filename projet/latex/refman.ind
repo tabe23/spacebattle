@@ -7,7 +7,7 @@
     \subitem {graphique.c}, \hyperpage{12}
     \subitem {graphique.h}, \hyperpage{16}
   \item {apply\_texture}
-    \subitem {sdl2-\/light.c}, \hyperpage{29}
+    \subitem {sdl2-\/light.c}, \hyperpage{32}
 
   \indexspace
 
@@ -21,20 +21,29 @@
     \subitem {graphique.h}, \hyperpage{16}
   \item {clean\_data}
     \subitem {logique.c}, \hyperpage{19}
-    \subitem {logique.h}, \hyperpage{23}
+    \subitem {logique.h}, \hyperpage{25}
   \item {clean\_sdl}
-    \subitem {sdl2-\/light.c}, \hyperpage{29}
+    \subitem {sdl2-\/light.c}, \hyperpage{32}
   \item {clean\_texture}
-    \subitem {sdl2-\/light.c}, \hyperpage{30}
+    \subitem {sdl2-\/light.c}, \hyperpage{33}
   \item {clean\_textures}
     \subitem {graphique.c}, \hyperpage{12}
     \subitem {graphique.h}, \hyperpage{16}
   \item {clear\_renderer}
-    \subitem {sdl2-\/light.c}, \hyperpage{30}
+    \subitem {sdl2-\/light.c}, \hyperpage{33}
 
   \indexspace
 
   \item {data.h}, \hyperpage{9}
+  \item {depassement\_bas\_ennemi}
+    \subitem {logique.c}, \hyperpage{20}
+    \subitem {logique.h}, \hyperpage{25}
+  \item {depassement\_droite}
+    \subitem {logique.c}, \hyperpage{20}
+    \subitem {logique.h}, \hyperpage{26}
+  \item {depassement\_gauche}
+    \subitem {logique.c}, \hyperpage{20}
+    \subitem {logique.h}, \hyperpage{26}
 
   \indexspace
 
@@ -68,8 +77,8 @@
   \item {h}
     \subitem {sprite\_s}, \hyperpage{5}
   \item {handle\_events}
-    \subitem {logique.c}, \hyperpage{19}
-    \subitem {logique.h}, \hyperpage{24}
+    \subitem {logique.c}, \hyperpage{20}
+    \subitem {logique.h}, \hyperpage{26}
 
   \indexspace
 
@@ -77,48 +86,54 @@
     \subitem {graphique.c}, \hyperpage{13}
     \subitem {graphique.h}, \hyperpage{17}
   \item {init\_data}
-    \subitem {logique.c}, \hyperpage{20}
-    \subitem {logique.h}, \hyperpage{24}
+    \subitem {logique.c}, \hyperpage{21}
+    \subitem {logique.h}, \hyperpage{27}
   \item {init\_sdl}
-    \subitem {sdl2-\/light.c}, \hyperpage{30}
+    \subitem {sdl2-\/light.c}, \hyperpage{33}
   \item {init\_sprite}
-    \subitem {logique.c}, \hyperpage{20}
-    \subitem {logique.h}, \hyperpage{24}
+    \subitem {logique.c}, \hyperpage{21}
+    \subitem {logique.h}, \hyperpage{27}
   \item {init\_textures}
     \subitem {graphique.c}, \hyperpage{13}
     \subitem {graphique.h}, \hyperpage{17}
   \item {is\_game\_over}
-    \subitem {logique.c}, \hyperpage{20}
-    \subitem {logique.h}, \hyperpage{25}
+    \subitem {logique.c}, \hyperpage{21}
+    \subitem {logique.h}, \hyperpage{27}
 
   \indexspace
 
   \item {load\_image}
-    \subitem {sdl2-\/light.c}, \hyperpage{31}
+    \subitem {sdl2-\/light.c}, \hyperpage{34}
   \item {logique.c}, \hyperpage{18}
     \subitem {clean\_data}, \hyperpage{19}
-    \subitem {handle\_events}, \hyperpage{19}
-    \subitem {init\_data}, \hyperpage{20}
-    \subitem {init\_sprite}, \hyperpage{20}
-    \subitem {is\_game\_over}, \hyperpage{20}
-    \subitem {print\_sprite}, \hyperpage{21}
-    \subitem {set\_invisible}, \hyperpage{21}
-    \subitem {set\_visible}, \hyperpage{21}
-    \subitem {update\_data}, \hyperpage{22}
-  \item {logique.h}, \hyperpage{22}
-    \subitem {clean\_data}, \hyperpage{23}
-    \subitem {handle\_events}, \hyperpage{24}
-    \subitem {init\_data}, \hyperpage{24}
-    \subitem {init\_sprite}, \hyperpage{24}
-    \subitem {is\_game\_over}, \hyperpage{25}
-    \subitem {print\_sprite}, \hyperpage{25}
-    \subitem {set\_invisible}, \hyperpage{25}
-    \subitem {set\_visible}, \hyperpage{26}
-    \subitem {update\_data}, \hyperpage{26}
+    \subitem {depassement\_bas\_ennemi}, \hyperpage{20}
+    \subitem {depassement\_droite}, \hyperpage{20}
+    \subitem {depassement\_gauche}, \hyperpage{20}
+    \subitem {handle\_events}, \hyperpage{20}
+    \subitem {init\_data}, \hyperpage{21}
+    \subitem {init\_sprite}, \hyperpage{21}
+    \subitem {is\_game\_over}, \hyperpage{21}
+    \subitem {print\_sprite}, \hyperpage{22}
+    \subitem {set\_invisible}, \hyperpage{22}
+    \subitem {set\_visible}, \hyperpage{22}
+    \subitem {update\_data}, \hyperpage{23}
+  \item {logique.h}, \hyperpage{23}
+    \subitem {clean\_data}, \hyperpage{25}
+    \subitem {depassement\_bas\_ennemi}, \hyperpage{25}
+    \subitem {depassement\_droite}, \hyperpage{26}
+    \subitem {depassement\_gauche}, \hyperpage{26}
+    \subitem {handle\_events}, \hyperpage{26}
+    \subitem {init\_data}, \hyperpage{27}
+    \subitem {init\_sprite}, \hyperpage{27}
+    \subitem {is\_game\_over}, \hyperpage{27}
+    \subitem {print\_sprite}, \hyperpage{28}
+    \subitem {set\_invisible}, \hyperpage{28}
+    \subitem {set\_visible}, \hyperpage{28}
+    \subitem {update\_data}, \hyperpage{29}
 
   \indexspace
 
-  \item {main.c}, \hyperpage{26}
+  \item {main.c}, \hyperpage{29}
   \item {missile}
     \subitem {textures\_s}, \hyperpage{7}
     \subitem {world\_s}, \hyperpage{8}
@@ -126,10 +141,10 @@
   \indexspace
 
   \item {pause}
-    \subitem {sdl2-\/light.c}, \hyperpage{31}
+    \subitem {sdl2-\/light.c}, \hyperpage{34}
   \item {print\_sprite}
-    \subitem {logique.c}, \hyperpage{21}
-    \subitem {logique.h}, \hyperpage{25}
+    \subitem {logique.c}, \hyperpage{22}
+    \subitem {logique.h}, \hyperpage{28}
 
   \indexspace
 
@@ -139,21 +154,21 @@
 
   \indexspace
 
-  \item {sdl2-\/light.c}, \hyperpage{28}
-    \subitem {apply\_texture}, \hyperpage{29}
-    \subitem {clean\_sdl}, \hyperpage{29}
-    \subitem {clean\_texture}, \hyperpage{30}
-    \subitem {clear\_renderer}, \hyperpage{30}
-    \subitem {init\_sdl}, \hyperpage{30}
-    \subitem {load\_image}, \hyperpage{31}
-    \subitem {pause}, \hyperpage{31}
-    \subitem {update\_screen}, \hyperpage{31}
+  \item {sdl2-\/light.c}, \hyperpage{31}
+    \subitem {apply\_texture}, \hyperpage{32}
+    \subitem {clean\_sdl}, \hyperpage{32}
+    \subitem {clean\_texture}, \hyperpage{33}
+    \subitem {clear\_renderer}, \hyperpage{33}
+    \subitem {init\_sdl}, \hyperpage{33}
+    \subitem {load\_image}, \hyperpage{34}
+    \subitem {pause}, \hyperpage{34}
+    \subitem {update\_screen}, \hyperpage{34}
   \item {set\_invisible}
-    \subitem {logique.c}, \hyperpage{21}
-    \subitem {logique.h}, \hyperpage{25}
+    \subitem {logique.c}, \hyperpage{22}
+    \subitem {logique.h}, \hyperpage{28}
   \item {set\_visible}
-    \subitem {logique.c}, \hyperpage{21}
-    \subitem {logique.h}, \hyperpage{26}
+    \subitem {logique.c}, \hyperpage{22}
+    \subitem {logique.h}, \hyperpage{28}
   \item {sprite\_s}, \hyperpage{5}
     \subitem {h}, \hyperpage{5}
     \subitem {w}, \hyperpage{5}
@@ -162,6 +177,7 @@
 
   \indexspace
 
+  \item {tests.c}, \hyperpage{35}
   \item {textures\_s}, \hyperpage{6}
     \subitem {background}, \hyperpage{6}
     \subitem {ennemi}, \hyperpage{7}
@@ -171,10 +187,10 @@
   \indexspace
 
   \item {update\_data}
-    \subitem {logique.c}, \hyperpage{22}
-    \subitem {logique.h}, \hyperpage{26}
+    \subitem {logique.c}, \hyperpage{23}
+    \subitem {logique.h}, \hyperpage{29}
   \item {update\_screen}
-    \subitem {sdl2-\/light.c}, \hyperpage{31}
+    \subitem {sdl2-\/light.c}, \hyperpage{34}
 
   \indexspace
 

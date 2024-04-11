@@ -54,6 +54,8 @@ void init_data(world_t * world);
 void depassement_gauche(sprite_t* sprite);
 void depassement_bas_ennemi(sprite_t* sprite);
 void depassement_droite(sprite_t* sprite);
+int sprites_collide(sprite_t *sp2, sprite_t *sp1);
+void handle_sprites_collision(sprite_t *sp1, sprite_t *sp2);
 void clean_data(world_t *world);
 int is_game_over(world_t *world);
 void update_data(world_t *world);

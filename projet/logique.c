@@ -137,7 +137,25 @@ void depassement_bas_ennemi(sprite_t* sprite){
 *\return 1 en cas de collision et 0 sinon 
 */
 int sprites_collide(sprite_t *sp2, sprite_t *sp1){
-    
+    int a = (sp1->x - sp2->x) * (sp1->x - sp2->x) ;
+    int b = (sp1->y - sp2->y) * (sp1->y - sp2->y) ;
+    int c = (sp1->h + sp2->h)/2;
+    if (sqrt(a + b) <= c ){
+        return 1;
+    }
+    return 0;
+}
+
+/**
+*\brief fonction qui annule les vitesses de deux sprites si ils sont visibles et en collision
+*\param sp1 le premier sprite
+*\param sp2 la deuxieme sprite
+*/
+void handle_sprites_collision(sprite_t *sp1, sprite_t *sp2){
+    if (sp1->is_visible == 1 && sp2->is_visible == 1 && sprites_collide(sp1,sp2)){
+        sp1->is_visible = 0;
+        sp2->is_visible = 0;
+    }
 }
 
 
@@ -148,11 +166,11 @@ int sprites_collide(sprite_t *sp2, sprite_t *sp1){
 
 void update_data(world_t *world){
     /* Déplacement de l'ennemi */
-    world->ennemi.y = world->ennemi.y + ENEMY_SPEED;
+    world->ennemi.y = world->ennemi.y + world->ennemi.vitesse;
     print_sprite(&(world->ennemi));
 
     /*Deplacement du missile*/
-    world->missile.y = world->missile.y - MISSLE_SPEED;
+    world->missile.y = world->missile.y - world->missile.vitesse;
     print_sprite(&(world->missile));
 
     /*blockage du dépassement à gauche*/
@@ -163,6 +181,18 @@ void update_data(world_t *world){
 
      /*blockage du dépassement d'ennemi en bas */
     depassement_bas_ennemi(&(world->ennemi));
+
+    /*collision de sprites entre ennemi et vaisseau*/
+    sprites_collide(&(world->vaisseau), &(world->ennemi));
+
+    /*gerer la collision entre ennemi et vaisseau*/
+    handle_sprites_collision(&(world->vaisseau), &(world->ennemi));
+
+     /*collision de sprites entre ennemi et missile*/
+    sprites_collide(&(world->missile), &(world->ennemi));
+
+    /*gerer la collision entre ennemi et missile*/
+    handle_sprites_collision(&(world->missile), &(world->ennemi));
 }
 
 
@@ -204,6 +234,9 @@ void handle_events(SDL_Event *event,world_t *world){
             world->missile.x =  world->vaisseau.x + SHIP_SIZE/2 - MISSILE_SIZE/2 ;
             world->missile.y = world->vaisseau.y - SHIP_SIZE/2 ;
             world->missile.is_visible = 1;
+            if(world->vaisseau.is_visible == 0){
+                world->missile.is_visible = 0;
+            }
             print_sprite(&(world->missile));
         }
         if(event->key.keysym.sym == SDLK_ESCAPE){

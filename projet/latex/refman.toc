@@ -56,42 +56,48 @@
 \contentsline {subsubsection}{\numberline {4.4.2.3}depassement\_droite()}{20}{subsubsection.4.4.2.3}%
 \contentsline {subsubsection}{\numberline {4.4.2.4}depassement\_gauche()}{20}{subsubsection.4.4.2.4}%
 \contentsline {subsubsection}{\numberline {4.4.2.5}handle\_events()}{21}{subsubsection.4.4.2.5}%
-\contentsline {subsubsection}{\numberline {4.4.2.6}init\_data()}{21}{subsubsection.4.4.2.6}%
-\contentsline {subsubsection}{\numberline {4.4.2.7}init\_sprite()}{21}{subsubsection.4.4.2.7}%
-\contentsline {subsubsection}{\numberline {4.4.2.8}is\_game\_over()}{22}{subsubsection.4.4.2.8}%
-\contentsline {subsubsection}{\numberline {4.4.2.9}print\_sprite()}{22}{subsubsection.4.4.2.9}%
-\contentsline {subsubsection}{\numberline {4.4.2.10}set\_invisible()}{22}{subsubsection.4.4.2.10}%
-\contentsline {subsubsection}{\numberline {4.4.2.11}set\_visible()}{23}{subsubsection.4.4.2.11}%
-\contentsline {subsubsection}{\numberline {4.4.2.12}sprites\_collide()}{23}{subsubsection.4.4.2.12}%
-\contentsline {subsubsection}{\numberline {4.4.2.13}update\_data()}{23}{subsubsection.4.4.2.13}%
-\contentsline {section}{\numberline {4.5}logique.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h File Reference}{23}{section.4.5}%
-\contentsline {subsection}{\numberline {4.5.1}Detailed Description}{25}{subsection.4.5.1}%
-\contentsline {subsection}{\numberline {4.5.2}Function Documentation}{25}{subsection.4.5.2}%
-\contentsline {subsubsection}{\numberline {4.5.2.1}clean\_data()}{25}{subsubsection.4.5.2.1}%
-\contentsline {subsubsection}{\numberline {4.5.2.2}depassement\_bas\_ennemi()}{26}{subsubsection.4.5.2.2}%
-\contentsline {subsubsection}{\numberline {4.5.2.3}depassement\_droite()}{26}{subsubsection.4.5.2.3}%
-\contentsline {subsubsection}{\numberline {4.5.2.4}depassement\_gauche()}{26}{subsubsection.4.5.2.4}%
+\contentsline {subsubsection}{\numberline {4.4.2.6}handle\_sprites\_collision()}{21}{subsubsection.4.4.2.6}%
+\contentsline {subsubsection}{\numberline {4.4.2.7}init\_data()}{21}{subsubsection.4.4.2.7}%
+\contentsline {subsubsection}{\numberline {4.4.2.8}init\_sprite()}{21}{subsubsection.4.4.2.8}%
+\contentsline {subsubsection}{\numberline {4.4.2.9}is\_game\_over()}{22}{subsubsection.4.4.2.9}%
+\contentsline {subsubsection}{\numberline {4.4.2.10}print\_sprite()}{22}{subsubsection.4.4.2.10}%
+\contentsline {subsubsection}{\numberline {4.4.2.11}set\_invisible()}{23}{subsubsection.4.4.2.11}%
+\contentsline {subsubsection}{\numberline {4.4.2.12}set\_visible()}{23}{subsubsection.4.4.2.12}%
+\contentsline {subsubsection}{\numberline {4.4.2.13}sprites\_collide()}{23}{subsubsection.4.4.2.13}%
+\contentsline {subsubsection}{\numberline {4.4.2.14}update\_data()}{24}{subsubsection.4.4.2.14}%
+\contentsline {section}{\numberline {4.5}logique.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h File Reference}{24}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Detailed Description}{26}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Function Documentation}{26}{subsection.4.5.2}%
+\contentsline {subsubsection}{\numberline {4.5.2.1}clean\_data()}{26}{subsubsection.4.5.2.1}%
+\contentsline {subsubsection}{\numberline {4.5.2.2}depassement\_bas\_ennemi()}{27}{subsubsection.4.5.2.2}%
+\contentsline {subsubsection}{\numberline {4.5.2.3}depassement\_droite()}{27}{subsubsection.4.5.2.3}%
+\contentsline {subsubsection}{\numberline {4.5.2.4}depassement\_gauche()}{27}{subsubsection.4.5.2.4}%
 \contentsline {subsubsection}{\numberline {4.5.2.5}handle\_events()}{27}{subsubsection.4.5.2.5}%
-\contentsline {subsubsection}{\numberline {4.5.2.6}init\_data()}{27}{subsubsection.4.5.2.6}%
-\contentsline {subsubsection}{\numberline {4.5.2.7}init\_sprite()}{27}{subsubsection.4.5.2.7}%
-\contentsline {subsubsection}{\numberline {4.5.2.8}is\_game\_over()}{28}{subsubsection.4.5.2.8}%
-\contentsline {subsubsection}{\numberline {4.5.2.9}print\_sprite()}{28}{subsubsection.4.5.2.9}%
-\contentsline {subsubsection}{\numberline {4.5.2.10}set\_invisible()}{28}{subsubsection.4.5.2.10}%
-\contentsline {subsubsection}{\numberline {4.5.2.11}set\_visible()}{29}{subsubsection.4.5.2.11}%
-\contentsline {subsubsection}{\numberline {4.5.2.12}update\_data()}{29}{subsubsection.4.5.2.12}%
-\contentsline {section}{\numberline {4.6}main.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c File Reference}{29}{section.4.6}%
-\contentsline {subsection}{\numberline {4.6.1}Detailed Description}{30}{subsection.4.6.1}%
-\contentsline {section}{\numberline {4.7}sdl2-\/light.c File Reference}{31}{section.4.7}%
-\contentsline {subsection}{\numberline {4.7.1}Detailed Description}{32}{subsection.4.7.1}%
-\contentsline {subsection}{\numberline {4.7.2}Function Documentation}{32}{subsection.4.7.2}%
-\contentsline {subsubsection}{\numberline {4.7.2.1}apply\_texture()}{32}{subsubsection.4.7.2.1}%
-\contentsline {subsubsection}{\numberline {4.7.2.2}clean\_sdl()}{32}{subsubsection.4.7.2.2}%
-\contentsline {subsubsection}{\numberline {4.7.2.3}clean\_texture()}{33}{subsubsection.4.7.2.3}%
-\contentsline {subsubsection}{\numberline {4.7.2.4}clear\_renderer()}{33}{subsubsection.4.7.2.4}%
-\contentsline {subsubsection}{\numberline {4.7.2.5}init\_sdl()}{33}{subsubsection.4.7.2.5}%
-\contentsline {subsubsection}{\numberline {4.7.2.6}load\_image()}{34}{subsubsection.4.7.2.6}%
-\contentsline {subsubsection}{\numberline {4.7.2.7}pause()}{34}{subsubsection.4.7.2.7}%
-\contentsline {subsubsection}{\numberline {4.7.2.8}update\_screen()}{34}{subsubsection.4.7.2.8}%
-\contentsline {section}{\numberline {4.8}tests.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c File Reference}{35}{section.4.8}%
-\contentsline {subsection}{\numberline {4.8.1}Detailed Description}{35}{subsection.4.8.1}%
-\contentsline {chapter}{Index}{37}{section*.27}%
+\contentsline {subsubsection}{\numberline {4.5.2.6}handle\_sprites\_collision()}{28}{subsubsection.4.5.2.6}%
+\contentsline {subsubsection}{\numberline {4.5.2.7}init\_data()}{28}{subsubsection.4.5.2.7}%
+\contentsline {subsubsection}{\numberline {4.5.2.8}init\_sprite()}{28}{subsubsection.4.5.2.8}%
+\contentsline {subsubsection}{\numberline {4.5.2.9}is\_game\_over()}{29}{subsubsection.4.5.2.9}%
+\contentsline {subsubsection}{\numberline {4.5.2.10}print\_sprite()}{29}{subsubsection.4.5.2.10}%
+\contentsline {subsubsection}{\numberline {4.5.2.11}set\_invisible()}{29}{subsubsection.4.5.2.11}%
+\contentsline {subsubsection}{\numberline {4.5.2.12}set\_visible()}{30}{subsubsection.4.5.2.12}%
+\contentsline {subsubsection}{\numberline {4.5.2.13}sprites\_collide()}{30}{subsubsection.4.5.2.13}%
+\contentsline {subsubsection}{\numberline {4.5.2.14}update\_data()}{30}{subsubsection.4.5.2.14}%
+\contentsline {section}{\numberline {4.6}main.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c File Reference}{31}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}Detailed Description}{32}{subsection.4.6.1}%
+\contentsline {section}{\numberline {4.7}sdl2-\/light.c File Reference}{32}{section.4.7}%
+\contentsline {subsection}{\numberline {4.7.1}Detailed Description}{33}{subsection.4.7.1}%
+\contentsline {subsection}{\numberline {4.7.2}Function Documentation}{33}{subsection.4.7.2}%
+\contentsline {subsubsection}{\numberline {4.7.2.1}apply\_texture()}{33}{subsubsection.4.7.2.1}%
+\contentsline {subsubsection}{\numberline {4.7.2.2}clean\_sdl()}{34}{subsubsection.4.7.2.2}%
+\contentsline {subsubsection}{\numberline {4.7.2.3}clean\_texture()}{34}{subsubsection.4.7.2.3}%
+\contentsline {subsubsection}{\numberline {4.7.2.4}clear\_renderer()}{34}{subsubsection.4.7.2.4}%
+\contentsline {subsubsection}{\numberline {4.7.2.5}init\_sdl()}{35}{subsubsection.4.7.2.5}%
+\contentsline {subsubsection}{\numberline {4.7.2.6}load\_image()}{35}{subsubsection.4.7.2.6}%
+\contentsline {subsubsection}{\numberline {4.7.2.7}pause()}{35}{subsubsection.4.7.2.7}%
+\contentsline {subsubsection}{\numberline {4.7.2.8}update\_screen()}{36}{subsubsection.4.7.2.8}%
+\contentsline {section}{\numberline {4.8}tests.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c File Reference}{36}{section.4.8}%
+\contentsline {subsection}{\numberline {4.8.1}Detailed Description}{37}{subsection.4.8.1}%
+\contentsline {subsection}{\numberline {4.8.2}Function Documentation}{37}{subsection.4.8.2}%
+\contentsline {subsubsection}{\numberline {4.8.2.1}test\_handle\_sprites\_collision()}{37}{subsubsection.4.8.2.1}%
+\contentsline {subsubsection}{\numberline {4.8.2.2}test\_sprites\_collide()}{38}{subsubsection.4.8.2.2}%
+\contentsline {chapter}{Index}{39}{section*.27}%

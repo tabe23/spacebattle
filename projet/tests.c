@@ -23,25 +23,25 @@ void test_init_sprite_param(sprite_t* sprite ,int x,int y,int h,int w,int v){
 *\brief fonction qui appel la fonction test_init_sprite_param plusieurs fois
 */
 void test_init_sprite(){
-    sprite_t* tom ;
-    sprite_t* pom ;
-    sprite_t* mom ;
-    sprite_t* yom ;
-    sprite_t* som ;
-    test_init_sprite_param(tom,10,25,32,32,2);
-    test_init_sprite_param(pom,25,45,32,32,2);   
-    test_init_sprite_param(mom,77,49,32,32,2);   
-    test_init_sprite_param(yom,56,84,32,32,2);   
-    test_init_sprite_param(som,65,21,32,32,2);          
+    sprite_t tom ;
+    sprite_t pom ;
+    sprite_t mom ;
+    sprite_t yom ;
+    sprite_t som ;
+    test_init_sprite_param(&(tom),10,25,32,32,2);
+    test_init_sprite_param(&(pom),25,45,32,32,2);   
+    test_init_sprite_param(&(mom),77,49,32,32,2);   
+    test_init_sprite_param(&(yom),56,84,32,32,2);   
+    test_init_sprite_param(&(som),65,21,32,32,2);          
 }
 
 /**
 *\brief fonction qui test la fonction depassement gauche
 */
 void test_depassement_gauche(){
-    sprite_t* sprite;
-    depassement_gauche(sprite);
-    if (sprite->x < 0){
+    sprite_t sprite;
+    depassement_gauche(&(sprite));
+    if (sprite.x < 0){
         printf("le vaisseau dépasse a gauche\n");
     }
     else{
@@ -53,9 +53,9 @@ void test_depassement_gauche(){
 *\brief fonction qui test la fonction depassement droite
 */
 void test_depassement_droite(){
-    sprite_t* sprite;
-    depassement_droite(sprite);
-    if (sprite->x > SCREEN_WIDTH - SHIP_SIZE){
+    sprite_t sprite;
+    depassement_droite(&(sprite));
+    if (sprite.x > SCREEN_WIDTH - SHIP_SIZE){
         printf("le vaisseau dépasse a droite\n");
     }
     else{
@@ -107,20 +107,26 @@ void test_handle_sprites_collision(sprite_t *sp2, sprite_t *sp1){
  */
 
 int main(int argc, char* args[]){
-    //test pour initialiser les differents sprites
-    test_init_sprite();
+    sprite_t exemple;
+    sprite_t exemple_2;
 
-    sprite_t* exemple;
-    sprite_t* exemple_2;
+     //test pour initialiser les differents sprites
+    test_init_sprite(&(exemple),25,45,32,32,2);
+
+    //test depassement gauche
+    test_depassement_gauche();
+
+    //test depassement droite
+    test_depassement_droite();
 
     //test de depassement vers le bas d'un ennemi
-    test_depassement_ennemi_bas(exemple);
+    test_depassement_ennemi_bas(&(exemple));
 
     //test de collision entre deux sprites
-    test_sprites_collide(exemple, exemple_2);
+    test_sprites_collide(&(exemple), &(exemple_2));
 
     //test de handle collision
-    test_handle_sprites_collision(exemple, exemple_2);
+    test_handle_sprites_collision(&(exemple), &(exemple_2));
     
     return 0;
 }

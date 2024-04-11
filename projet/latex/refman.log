@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.20 (TeX Live 2019/Debian) (preloaded format=pdflatex 2024.2.29)  10 APR 2024 16:19
+This is pdfTeX, Version 3.14159265-2.6-1.40.20 (TeX Live 2019/Debian) (preloaded format=pdflatex 2024.2.29)  11 APR 2024 13:11
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -911,7 +911,7 @@ ll__graph.pdf
 pdfTeX warning: pdflatex (file ./structworld__s__coll__graph.pdf): PDF inclusio
 n: multiple pdfs with page group included in a single page
 >
-<structworld__s__coll__graph.pdf, id=588, 152.57pt x 189.70876pt>
+<structworld__s__coll__graph.pdf, id=593, 152.57pt x 189.70876pt>
 File: structworld__s__coll__graph.pdf Graphic file (type pdf)
 <use structworld__s__coll__graph.pdf>
 Package pdftex.def Info: structworld__s__coll__graph.pdf  used on input line 18
@@ -924,7 +924,7 @@ Chapter 4.
 pdfTeX warning: pdflatex (file ./data_8h__dep__incl.pdf): PDF inclusion: multip
 le pdfs with page group included in a single page
 >
-<data_8h__dep__incl.pdf, id=626, 353.32pt x 212.795pt>
+<data_8h__dep__incl.pdf, id=631, 353.32pt x 212.795pt>
 File: data_8h__dep__incl.pdf Graphic file (type pdf)
 <use data_8h__dep__incl.pdf>
 Package pdftex.def Info: data_8h__dep__incl.pdf  used on input line 13.
@@ -960,65 +960,65 @@ Underfull \hbox (badness 10000) detected at line 54
  []
 
 ) (./graphique_8c.tex <./graphique_8c__incl.pdf>
-<graphique_8c__incl.pdf, id=655, 221.82875pt x 325.215pt>
+<graphique_8c__incl.pdf, id=660, 221.82875pt x 325.215pt>
 File: graphique_8c__incl.pdf Graphic file (type pdf)
 <use graphique_8c__incl.pdf>
-Package pdftex.def Info: graphique_8c__incl.pdf  used on input line 13.
+Package pdftex.def Info: graphique_8c__incl.pdf  used on input line 14.
 (pdftex.def)             Requested size: 221.0pt x 323.99841pt.
  [10]
 LaTeX Font Info:    Font shape `T1/phv/m/it' in size <7> not available
-(Font)              Font shape `T1/phv/m/sl' tried instead on input line 30.
+(Font)              Font shape `T1/phv/m/sl' tried instead on input line 31.
 LaTeX Font Info:    Font shape `T1/phv/m/sl' will be
-(Font)              scaled to size 6.29996pt on input line 30.
+(Font)              scaled to size 6.29996pt on input line 31.
 
-Underfull \hbox (badness 10000) detected at line 38
+Underfull \hbox (badness 10000) detected at line 39
 [][][]
  []
 
 
-Underfull \hbox (badness 10000) detected at line 41
+Underfull \hbox (badness 10000) detected at line 42
 [][][]
  []
 
 
-Underfull \hbox (badness 10000) detected at line 44
+Underfull \hbox (badness 10000) detected at line 45
 [][][]
  []
 
 LaTeX Font Info:    Font shape `T1/pcr/m/it' in size <8> not available
-(Font)              Font shape `T1/pcr/m/sl' tried instead on input line 54.
+(Font)              Font shape `T1/pcr/m/sl' tried instead on input line 55.
 [11] [12] [13]) (./graphique_8h.tex <./graphique_8h__incl.pdf
 
 pdfTeX warning: pdflatex (file ./graphique_8h__incl.pdf): PDF inclusion: multip
 le pdfs with page group included in a single page
 >
-<graphique_8h__incl.pdf, id=730, 221.82875pt x 269.005pt>
+<graphique_8h__incl.pdf, id=735, 221.82875pt x 269.005pt>
 File: graphique_8h__incl.pdf Graphic file (type pdf)
 <use graphique_8h__incl.pdf>
-Package pdftex.def Info: graphique_8h__incl.pdf  used on input line 15.
+Package pdftex.def Info: graphique_8h__incl.pdf  used on input line 16.
 (pdftex.def)             Requested size: 221.0pt x 267.99867pt.
  <./graphique_8h__dep__incl.pdf
 
 pdfTeX warning: pdflatex (file ./graphique_8h__dep__incl.pdf): PDF inclusion: m
 ultiple pdfs with page group included in a single page
 >
-<graphique_8h__dep__incl.pdf, id=738, 303.1325pt x 156.585pt>
+<graphique_8h__dep__incl.pdf, id=743, 303.1325pt x 156.585pt>
 File: graphique_8h__dep__incl.pdf Graphic file (type pdf)
 <use graphique_8h__dep__incl.pdf>
-Package pdftex.def Info: graphique_8h__dep__incl.pdf  used on input line 22.
+Package pdftex.def Info: graphique_8h__dep__incl.pdf  used on input line 24.
 (pdftex.def)             Requested size: 302.0pt x 156.00162pt.
  [14]
-Underfull \hbox (badness 10000) detected at line 58
+Underfull \hbox (badness 10000) detected at line 60
 [][][]
  []
 
 
-Underfull \hbox (badness 10000) detected at line 61
+Underfull \hbox (badness 10000) detected at line 63
 [][][]
  []
 
 
-Underfull \hbox (badness 10000) detected at line 64
+Underfull \hbox (badness 10000) detected at line 66
 [][][]
  []
 
@@ -1027,89 +1027,101 @@ Underfull \hbox (badness 10000) detected at line 64
 pdfTeX warning: pdflatex (file ./logique_8c__incl.pdf): PDF inclusion: multiple
  pdfs with page group included in a single page
 >
-<logique_8c__incl.pdf, id=813, 246.9225pt x 325.215pt>
+<logique_8c__incl.pdf, id=818, 281.05pt x 325.215pt>
 File: logique_8c__incl.pdf Graphic file (type pdf)
 <use logique_8c__incl.pdf>
-Package pdftex.def Info: logique_8c__incl.pdf  used on input line 14.
-(pdftex.def)             Requested size: 246.0pt x 323.99841pt.
+Package pdftex.def Info: logique_8c__incl.pdf  used on input line 16.
+(pdftex.def)             Requested size: 280.0pt x 324.01826pt.
  [18]
-Underfull \hbox (badness 10000) detected at line 49
+Underfull \hbox (badness 10000) detected at line 53
 [][][]
  []
 
 
-Underfull \hbox (badness 10000) detected at line 52
+Underfull \hbox (badness 10000) detected at line 56
 [][][]
  []
 
 
-Underfull \hbox (badness 10000) detected at line 55
+Underfull \hbox (badness 10000) detected at line 59
 [][][]
  []
 
+[19]
+Underfull \vbox (badness 1762) has occurred while \output is active []
 
+ [20]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [19]
-[20] [21]
-Underfull \hbox (badness 10000) detected at line 196
+ [21]
+Underfull \hbox (badness 10000) detected at line 200
 [][][]
  []
 
-[22]) (./logique_8h.tex <./logique_8h__incl.pdf
+
+Underfull \vbox (badness 1400) has occurred while \output is active []
+
+ [22]
+Underfull \hbox (badness 10000) detected at line 266
+[][][]
+ []
+
+) (./logique_8h.tex <./logique_8h__incl.pdf
 
 pdfTeX warning: pdflatex (file ./logique_8h__incl.pdf): PDF inclusion: multiple
  pdfs with page group included in a single page
 >
-<logique_8h__incl.pdf, id=904, 152.57pt x 212.795pt>
+<logique_8h__incl.pdf, id=916, 152.57pt x 212.795pt>
 File: logique_8h__incl.pdf Graphic file (type pdf)
 <use logique_8h__incl.pdf>
-Package pdftex.def Info: logique_8h__incl.pdf  used on input line 13.
+Package pdftex.def Info: logique_8h__incl.pdf  used on input line 14.
 (pdftex.def)             Requested size: 152.0pt x 212.00868pt.
- <./logique_8h__dep__incl.pdf
+ [23] <./logique_8h__dep__incl.pdf
 
 pdfTeX warning: pdflatex (file ./logique_8h__dep__incl.pdf): PDF inclusion: mul
 tiple pdfs with page group included in a single page
 >
-<logique_8h__dep__incl.pdf, id=913, 340.27126pt x 212.795pt>
+<logique_8h__dep__incl.pdf, id=931, 340.27126pt x 212.795pt>
 File: logique_8h__dep__incl.pdf Graphic file (type pdf)
 <use logique_8h__dep__incl.pdf>
-Package pdftex.def Info: logique_8h__dep__incl.pdf  used on input line 20.
+Package pdftex.def Info: logique_8h__dep__incl.pdf  used on input line 22.
 (pdftex.def)             Requested size: 339.0pt x 212.01193pt.
-
-Underfull \vbox (badness 1789) has occurred while \output is active []
-
- [23]
-[24]
-Underfull \hbox (badness 10000) detected at line 71
+ [24]
+Underfull \hbox (badness 10000) detected at line 73
 [][][]
  []
 
 
-Underfull \hbox (badness 10000) detected at line 74
+Underfull \hbox (badness 10000) detected at line 76
 [][][]
  []
 
 
-Underfull \hbox (badness 10000) detected at line 77
+Underfull \hbox (badness 10000) detected at line 79
+[][][]
+ []
+
+[25]
+Underfull \vbox (badness 1762) has occurred while \output is active []
+
+ [26]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [27]
+Underfull \hbox (badness 10000) detected at line 220
 [][][]
  []
 
 
-Underfull \vbox (badness 3492) has occurred while \output is active []
+Underfull \vbox (badness 1400) has occurred while \output is active []
 
- [25]
-[26] [27]
-Underfull \hbox (badness 10000) detected at line 218
-[][][]
- []
-
-[28]) (./main_8c.tex <./main_8c__incl.pdf
+ [28])
+(./main_8c.tex <./main_8c__incl.pdf
 
 pdfTeX warning: pdflatex (file ./main_8c__incl.pdf): PDF inclusion: multiple pd
 fs with page group included in a single page
 >
-<main_8c__incl.pdf, id=1020, 261.97874pt x 325.215pt>
+<main_8c__incl.pdf, id=1031, 261.97874pt x 325.215pt>
 File: main_8c__incl.pdf Graphic file (type pdf)
 <use main_8c__incl.pdf>
 Package pdftex.def Info: main_8c__incl.pdf  used on input line 16.
@@ -1137,7 +1149,7 @@ Underfull \hbox (badness 10000) detected at line 36
 pdfTeX warning: pdflatex (file ./sdl2-light_8c__incl.pdf): PDF inclusion: multi
 ple pdfs with page group included in a single page
 >
-<sdl2-light_8c__incl.pdf, id=1035, 373.395pt x 212.795pt>
+<sdl2-light_8c__incl.pdf, id=1046, 373.395pt x 212.795pt>
 File: sdl2-light_8c__incl.pdf Graphic file (type pdf)
 <use sdl2-light_8c__incl.pdf>
 Package pdftex.def Info: sdl2-light_8c__incl.pdf  used on input line 16.
@@ -1180,7 +1192,7 @@ Overfull \vbox (3.639pt too high) has occurred while \output is active []
 pdfTeX warning: pdflatex (file ./tests_8c__incl.pdf): PDF inclusion: multiple p
 dfs with page group included in a single page
 >
-<tests_8c__incl.pdf, id=1095, 282.05376pt x 269.005pt>
+<tests_8c__incl.pdf, id=1107, 282.05376pt x 269.005pt>
 File: tests_8c__incl.pdf Graphic file (type pdf)
 <use tests_8c__incl.pdf>
 Package pdftex.def Info: tests_8c__incl.pdf  used on input line 16.
@@ -1211,20 +1223,20 @@ Package atveryend Info: Empty hook `AfterLastShipout' on input line 201.
 Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 201.
 Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 201.
 Package rerunfilecheck Info: File `refman.out' has not changed.
-(rerunfilecheck)             Checksum: 04BEA4C2D9A8D715238560E30AE9894A;17735.
+(rerunfilecheck)             Checksum: F454917F5780E4F4EC047BEBCBED320A;17950.
 
 
 LaTeX Warning: There were undefined references.
 
  ) 
 Here is how much of TeX's memory you used:
- 17069 strings out of 481239
- 252658 string characters out of 5920377
- 537323 words of memory out of 5000000
- 31700 multiletter control sequences out of 15000+600000
+ 17075 strings out of 481239
+ 252812 string characters out of 5920377
+ 537653 words of memory out of 5000000
+ 31703 multiletter control sequences out of 15000+600000
  589627 words of font info for 92 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 55i,15n,96p,938b,627s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 55i,16n,96p,938b,627s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}</usr/share/texliv
 e/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texm
 f-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist
@@ -1234,10 +1246,10 @@ rier/ucrro8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvb8a
 .pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvb8ac.pfb></usr/
 share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/share/texliv
 e/texmf-dist/fonts/type1/urw/helvetic/uhvro8a.pfb>
-Output written on refman.pdf (44 pages, 228125 bytes).
+Output written on refman.pdf (44 pages, 229752 bytes).
 PDF statistics:
- 1364 PDF objects out of 1440 (max. 8388607)
- 1254 compressed objects within 13 object streams
- 296 named destinations out of 1000 (max. 500000)
- 816 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1377 PDF objects out of 1440 (max. 8388607)
+ 1268 compressed objects within 13 object streams
+ 299 named destinations out of 1000 (max. 500000)
+ 824 words of extra memory for PDF output out of 10000 (max. 10000000)
 

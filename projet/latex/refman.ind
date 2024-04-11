@@ -37,7 +37,7 @@
   \item {data.h}, \hyperpage{9}
   \item {depassement\_bas\_ennemi}
     \subitem {logique.c}, \hyperpage{20}
-    \subitem {logique.h}, \hyperpage{25}
+    \subitem {logique.h}, \hyperpage{26}
   \item {depassement\_droite}
     \subitem {logique.c}, \hyperpage{20}
     \subitem {logique.h}, \hyperpage{26}
@@ -97,8 +97,8 @@
     \subitem {graphique.c}, \hyperpage{13}
     \subitem {graphique.h}, \hyperpage{17}
   \item {is\_game\_over}
-    \subitem {logique.c}, \hyperpage{21}
-    \subitem {logique.h}, \hyperpage{27}
+    \subitem {logique.c}, \hyperpage{22}
+    \subitem {logique.h}, \hyperpage{28}
 
   \indexspace
 
@@ -112,20 +112,21 @@
     \subitem {handle\_events}, \hyperpage{20}
     \subitem {init\_data}, \hyperpage{21}
     \subitem {init\_sprite}, \hyperpage{21}
-    \subitem {is\_game\_over}, \hyperpage{21}
+    \subitem {is\_game\_over}, \hyperpage{22}
     \subitem {print\_sprite}, \hyperpage{22}
     \subitem {set\_invisible}, \hyperpage{22}
     \subitem {set\_visible}, \hyperpage{22}
+    \subitem {sprites\_collide}, \hyperpage{23}
     \subitem {update\_data}, \hyperpage{23}
   \item {logique.h}, \hyperpage{23}
     \subitem {clean\_data}, \hyperpage{25}
-    \subitem {depassement\_bas\_ennemi}, \hyperpage{25}
+    \subitem {depassement\_bas\_ennemi}, \hyperpage{26}
     \subitem {depassement\_droite}, \hyperpage{26}
     \subitem {depassement\_gauche}, \hyperpage{26}
     \subitem {handle\_events}, \hyperpage{26}
     \subitem {init\_data}, \hyperpage{27}
     \subitem {init\_sprite}, \hyperpage{27}
-    \subitem {is\_game\_over}, \hyperpage{27}
+    \subitem {is\_game\_over}, \hyperpage{28}
     \subitem {print\_sprite}, \hyperpage{28}
     \subitem {set\_invisible}, \hyperpage{28}
     \subitem {set\_visible}, \hyperpage{28}
@@ -174,6 +175,8 @@
     \subitem {w}, \hyperpage{5}
     \subitem {x}, \hyperpage{6}
     \subitem {y}, \hyperpage{6}
+  \item {sprites\_collide}
+    \subitem {logique.c}, \hyperpage{23}
 
   \indexspace
 

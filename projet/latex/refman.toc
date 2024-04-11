@@ -55,14 +55,15 @@
 \contentsline {subsubsection}{\numberline {4.4.2.2}depassement\_bas\_ennemi()}{20}{subsubsection.4.4.2.2}%
 \contentsline {subsubsection}{\numberline {4.4.2.3}depassement\_droite()}{20}{subsubsection.4.4.2.3}%
 \contentsline {subsubsection}{\numberline {4.4.2.4}depassement\_gauche()}{20}{subsubsection.4.4.2.4}%
-\contentsline {subsubsection}{\numberline {4.4.2.5}handle\_events()}{20}{subsubsection.4.4.2.5}%
+\contentsline {subsubsection}{\numberline {4.4.2.5}handle\_events()}{21}{subsubsection.4.4.2.5}%
 \contentsline {subsubsection}{\numberline {4.4.2.6}init\_data()}{21}{subsubsection.4.4.2.6}%
 \contentsline {subsubsection}{\numberline {4.4.2.7}init\_sprite()}{21}{subsubsection.4.4.2.7}%
-\contentsline {subsubsection}{\numberline {4.4.2.8}is\_game\_over()}{21}{subsubsection.4.4.2.8}%
+\contentsline {subsubsection}{\numberline {4.4.2.8}is\_game\_over()}{22}{subsubsection.4.4.2.8}%
 \contentsline {subsubsection}{\numberline {4.4.2.9}print\_sprite()}{22}{subsubsection.4.4.2.9}%
 \contentsline {subsubsection}{\numberline {4.4.2.10}set\_invisible()}{22}{subsubsection.4.4.2.10}%
-\contentsline {subsubsection}{\numberline {4.4.2.11}set\_visible()}{22}{subsubsection.4.4.2.11}%
-\contentsline {subsubsection}{\numberline {4.4.2.12}update\_data()}{23}{subsubsection.4.4.2.12}%
+\contentsline {subsubsection}{\numberline {4.4.2.11}set\_visible()}{23}{subsubsection.4.4.2.11}%
+\contentsline {subsubsection}{\numberline {4.4.2.12}sprites\_collide()}{23}{subsubsection.4.4.2.12}%
+\contentsline {subsubsection}{\numberline {4.4.2.13}update\_data()}{23}{subsubsection.4.4.2.13}%
 \contentsline {section}{\numberline {4.5}logique.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h File Reference}{23}{section.4.5}%
 \contentsline {subsection}{\numberline {4.5.1}Detailed Description}{25}{subsection.4.5.1}%
 \contentsline {subsection}{\numberline {4.5.2}Function Documentation}{25}{subsection.4.5.2}%
@@ -70,13 +71,13 @@
 \contentsline {subsubsection}{\numberline {4.5.2.2}depassement\_bas\_ennemi()}{26}{subsubsection.4.5.2.2}%
 \contentsline {subsubsection}{\numberline {4.5.2.3}depassement\_droite()}{26}{subsubsection.4.5.2.3}%
 \contentsline {subsubsection}{\numberline {4.5.2.4}depassement\_gauche()}{26}{subsubsection.4.5.2.4}%
-\contentsline {subsubsection}{\numberline {4.5.2.5}handle\_events()}{26}{subsubsection.4.5.2.5}%
+\contentsline {subsubsection}{\numberline {4.5.2.5}handle\_events()}{27}{subsubsection.4.5.2.5}%
 \contentsline {subsubsection}{\numberline {4.5.2.6}init\_data()}{27}{subsubsection.4.5.2.6}%
 \contentsline {subsubsection}{\numberline {4.5.2.7}init\_sprite()}{27}{subsubsection.4.5.2.7}%
-\contentsline {subsubsection}{\numberline {4.5.2.8}is\_game\_over()}{27}{subsubsection.4.5.2.8}%
+\contentsline {subsubsection}{\numberline {4.5.2.8}is\_game\_over()}{28}{subsubsection.4.5.2.8}%
 \contentsline {subsubsection}{\numberline {4.5.2.9}print\_sprite()}{28}{subsubsection.4.5.2.9}%
 \contentsline {subsubsection}{\numberline {4.5.2.10}set\_invisible()}{28}{subsubsection.4.5.2.10}%
-\contentsline {subsubsection}{\numberline {4.5.2.11}set\_visible()}{28}{subsubsection.4.5.2.11}%
+\contentsline {subsubsection}{\numberline {4.5.2.11}set\_visible()}{29}{subsubsection.4.5.2.11}%
 \contentsline {subsubsection}{\numberline {4.5.2.12}update\_data()}{29}{subsubsection.4.5.2.12}%
 \contentsline {section}{\numberline {4.6}main.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c File Reference}{29}{section.4.6}%
 \contentsline {subsection}{\numberline {4.6.1}Detailed Description}{30}{subsection.4.6.1}%

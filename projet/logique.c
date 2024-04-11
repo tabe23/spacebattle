@@ -8,6 +8,7 @@
 
  #include "logique.h"
  #include "graphique.h"
+ #include <math.h>
 
  /**
 *@brief la fonction qui initialise le sprite avec les paramètres de position et sa vitesse de mouvement
@@ -127,6 +128,16 @@ void depassement_bas_ennemi(sprite_t* sprite){
     if (sprite->y > SCREEN_HEIGHT - SHIP_SIZE){
         sprite->y = 0;
     }
+}
+
+/**
+*\brief fonction qui gère les collions entre deux sprites
+*\param sp2 la deuxieme sprite
+*\param sp1 le premier sprite
+*\return 1 en cas de collision et 0 sinon 
+*/
+int sprites_collide(sprite_t *sp2, sprite_t *sp1){
+    
 }
 
 

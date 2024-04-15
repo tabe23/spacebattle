@@ -70,7 +70,7 @@ void init_enemies(world_t *world){
     srand(time(NULL));
     for (int i=0; i < NB_ENEMIES;i++){
         world->enemies[i].x = rand() % ((SCREEN_WIDTH - SHIP_SIZE/2)- SHIP_SIZE/2) + SHIP_SIZE/2 ;
-        world->enemies[i].y = -SHIP_SIZE/2 - i * VERTICAL_DIST;
+        world->enemies[i].y= -SHIP_SIZE/2 - i * VERTICAL_DIST;
     }
 }
 
@@ -171,6 +171,16 @@ void handle_sprites_collision(sprite_t *sp1, sprite_t *sp2){
     if (sp1->is_visible == 1 && sp2->is_visible == 1 && sprites_collide(sp1,sp2)){
         sp1->is_visible = 0;
         sp2->is_visible = 0;
+    }
+}
+
+/**
+*\brief fonction qui mettra à jour la position des ennemis 
+*\param tab un tableau de sprites
+*/
+void update_enemies(world_t* world){
+    for (int i = 0; i < NB_ENEMIES; i++){
+        world->enemies[i].y = world->enemies[i].y + world->enemies[i].vitesse;
     }
 }
 

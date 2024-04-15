@@ -61,20 +61,6 @@ void apply_sprite(SDL_Renderer *renderer, SDL_Texture *texture, sprite_t *sprite
     }
 }
 
-/**
-*\brief fonction qui applique la texture texture associée au enemies sur le renderer renderer à la position indiquée dans le sprite
-*\param renderer 
-*\param texture
-*\param sprite le vaisseau
-*/
-void apply_enemies(SDL_Renderer *renderer, SDL_Texture *texture, world_t* world){
-    for(int i= 0;i < NB_ENEMIES;i++){
-        if (world->enemies[i].is_visible->is_visible){
-            apply_texture(texture,renderer,world->enemies[i].x,world->enemies[i].y);
-        }
-    }
-}
-
 
 /**
  * \brief La fonction rafraichit l'écran en fonction de l'état des données du monde
@@ -100,8 +86,7 @@ void refresh_graphics(SDL_Renderer *renderer, world_t *world,textures_t *texture
      //affichage du missile
     apply_sprite(renderer,textures->missile,&(world->missile));
 
-    //affichage des enemies
-    apply_enemies(renderer,textures->ennemi,world->enemies);
+
     
     // on met à jour l'écran
     update_screen(renderer);

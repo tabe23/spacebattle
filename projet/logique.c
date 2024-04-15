@@ -174,17 +174,6 @@ void handle_sprites_collision(sprite_t *sp1, sprite_t *sp2){
     }
 }
 
-/**
- * \brief La fonction met à jour les données d'enemies en tenant compte de la physique du monde
- * \param les données du monde
- */
-void update_enemies(world_t* world){
-    /* Déplacement de l'ennemies */
-    for (int i = 0; i < NB_ENEMIES; i++){
-        world->enemies->y += world->enemies->vitesse;
-    }
-}
-
 
 
 /**
@@ -222,8 +211,7 @@ void update_data(world_t *world){
     /*gerer la collision entre ennemi et missile*/
     handle_sprites_collision(&(world->missile), &(world->ennemi));
 
-    /*update des enemies*/
-    update_enemies(world);
+
 }
 
 

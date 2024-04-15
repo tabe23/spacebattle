@@ -22,7 +22,7 @@
 /**
  * \brief Vitesse du missile
  */
-#define MISSLE_SPEED 10
+#define MISSLE_SPEED 20
 
 /**
  * \brief Vitesse de mouvement du sprite
@@ -56,7 +56,7 @@
  * \brief Nombres d'ennemis
 */
 
-#define NB_ENEMIES 5
+#define NB_ENEMIES 10
 
 /**
  * \brief la distance verticale entre deux ennemis

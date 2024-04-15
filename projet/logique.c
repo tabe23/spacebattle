@@ -69,8 +69,8 @@ void print_sprite(sprite_t *sprite){
 void init_enemies(world_t *world){
     srand(time(NULL));
     for (int i=0; i < NB_ENEMIES;i++){
-        world->enemies[i].x = rand() % ((SCREEN_WIDTH - SHIP_SIZE/2)- SHIP_SIZE/2) + SHIP_SIZE/2 ;
-        world->enemies[i].y= -SHIP_SIZE/2 - i * VERTICAL_DIST;
+        init_sprite(&(world->enemies[i]),rand() % ((SCREEN_WIDTH - SHIP_SIZE/2)- SHIP_SIZE/2) + SHIP_SIZE/2,-SHIP_SIZE/2 - i * VERTICAL_DIST,SHIP_SIZE,SHIP_SIZE,ENEMY_SPEED);
+       
     }
 }
 
@@ -82,11 +82,11 @@ void init_enemies(world_t *world){
 
 void init_data(world_t * world){
     init_sprite( &(world->vaisseau) ,SCREEN_WIDTH/2 - SHIP_SIZE/2,SCREEN_HEIGHT - SHIP_SIZE -SHIP_SIZE/2 , SHIP_SIZE,SHIP_SIZE, 0 );
-    print_sprite(&(world->vaisseau));
-    init_sprite(&(world->ennemi),SCREEN_WIDTH/2 - SHIP_SIZE/2,SCREEN_HEIGHT - SCREEN_HEIGHT + SHIP_SIZE - SHIP_SIZE/2,SHIP_SIZE,SHIP_SIZE,ENEMY_SPEED);
-    print_sprite(&(world->ennemi));
+    //print_sprite(&(world->vaisseau));
+    //init_sprite(&(world->ennemi),SCREEN_WIDTH/2 - SHIP_SIZE/2,SCREEN_HEIGHT - SCREEN_HEIGHT + SHIP_SIZE - SHIP_SIZE/2,SHIP_SIZE,SHIP_SIZE,ENEMY_SPEED);
+    //print_sprite(&(world->ennemi));
     init_sprite( &(world->missile) ,SCREEN_WIDTH/2 - MISSILE_SIZE/2,SCREEN_HEIGHT - (DISTANCE * SHIP_SIZE) - MISSILE_SIZE/2 , MISSILE_SIZE,MISSILE_SIZE, MISSLE_SPEED) ;
-    print_sprite(&(world->missile));
+    //print_sprite(&(world->missile));
     set_invisible(&(world->missile));
     init_enemies(world);
     
@@ -180,9 +180,71 @@ void handle_sprites_collision(sprite_t *sp1, sprite_t *sp2){
 */
 void update_enemies(world_t* world){
     for (int i = 0; i < NB_ENEMIES; i++){
-        world->enemies[i].y = world->enemies[i].y + world->enemies[i].vitesse;
+        world->enemies[i].y = world->enemies[i].y + ENEMY_SPEED;
     }
 }
+
+/**
+*\brief fonction qui gère les dépassements de limites de lécran à gauche d'enemies
+*\param world les données du monde
+*/
+void depassement_gauche_enemies(world_t* world){
+    for (int i = 0; i < NB_ENEMIES; i++){
+        if (world->enemies[i].x < 0){
+            world->enemies[i].x  = 0;
+        }
+    }
+}
+
+/**
+*\brief fonction qui gère les dépassements de limites de lécran à droite d'enemies
+*\param world les données du monde
+*/
+void depassement_droite_enemies(world_t* world){
+    for (int i = 0; i < NB_ENEMIES; i++){
+        if (world->enemies[i].x  > SCREEN_WIDTH - SHIP_SIZE){
+            world->enemies[i].x  = SCREEN_WIDTH - SHIP_SIZE;
+        }
+    }
+}
+
+/**
+*\brief fonction qui gère les dépassements de limites d'enemies du lécran en bas
+*\param world les données du monde
+*/
+int depassement_bas_enemies(world_t* world){
+    int cpt = 0;
+    for (int i = 0; i < NB_ENEMIES; i++){
+        if (world->enemies[i].y > SCREEN_HEIGHT - SHIP_SIZE){
+            cpt ++;
+        }
+    }
+    return cpt;
+
+}
+
+/**
+*\brief fonction qui gère la collision entre vaisseau,enemies et missile
+*\param world les données du monde
+*/
+void collision(world_t* world){
+    for (int i = 0; i < NB_ENEMIES; i++){
+        /*collision de sprites entre enemies et vaisseau*/
+        sprites_collide(&(world->vaisseau), &world->enemies[i]);
+
+        /*gerer la collision entre enemies et vaisseau*/
+        handle_sprites_collision(&(world->vaisseau), &world->enemies[i]);
+        
+
+        /*collision de sprites entre enemies et missile*/
+        sprites_collide(&(world->missile), &world->enemies[i]);
+
+        /*gerer la collision entre enemies et missile*/
+        handle_sprites_collision(&(world->missile), &world->enemies[i]);
+    }
+}
+
+
 
 
 
@@ -193,33 +255,49 @@ void update_enemies(world_t* world){
 
 void update_data(world_t *world){
     /* Déplacement de l'ennemi */
-    world->ennemi.y = world->ennemi.y + world->ennemi.vitesse;
-    print_sprite(&(world->ennemi));
+    //world->ennemi.y = world->ennemi.y + world->ennemi.vitesse;
+    //print_sprite(&(world->ennemi));
 
     /*Deplacement du missile*/
     world->missile.y = world->missile.y - world->missile.vitesse;
-    print_sprite(&(world->missile));
+    //print_sprite(&(world->missile));
 
     /*blockage du dépassement à gauche*/
     depassement_gauche(&(world->vaisseau));
 
+    /*blockage du dépassement à gauche pour enemies*/
+    depassement_gauche_enemies(world);
+
      /*blockage du dépassement à droite*/
     depassement_droite(&(world->vaisseau));
 
+    /*blockage du dépassement à droite pour enemies*/
+    depassement_droite_enemies(world);
+
      /*blockage du dépassement d'ennemi en bas */
-    depassement_bas_ennemi(&(world->ennemi));
+    //depassement_bas_ennemi(&(world->ennemi));
 
     /*collision de sprites entre ennemi et vaisseau*/
-    sprites_collide(&(world->vaisseau), &(world->ennemi));
+    //sprites_collide(&(world->vaisseau), &(world->ennemi));
 
     /*gerer la collision entre ennemi et vaisseau*/
-    handle_sprites_collision(&(world->vaisseau), &(world->ennemi));
+    //handle_sprites_collision(&(world->vaisseau), &(world->ennemi));
 
      /*collision de sprites entre ennemi et missile*/
-    sprites_collide(&(world->missile), &(world->ennemi));
+    //prites_collide(&(world->missile), &(world->ennemi));
 
     /*gerer la collision entre ennemi et missile*/
-    handle_sprites_collision(&(world->missile), &(world->ennemi));
+    //handle_sprites_collision(&(world->missile), &(world->ennemi));
+
+    //deplacement enemies
+    update_enemies(world);
+
+    //compteur de depassement d'enemies
+    //depassement_bas_enemies(world);
+    //printf("le nombre d'enemies sortir de l'écran est %i\n",depassement_bas_enemies(world));
+
+    //collisions
+    collision(world);
 
 
 }
@@ -250,27 +328,28 @@ void handle_events(SDL_Event *event,world_t *world){
             }
         }
         if(event->key.keysym.sym == SDLK_LEFT ){
-            printf("Déplacement vers la gauche\n");
+            //printf("Déplacement vers la gauche\n");
             world->vaisseau.x = world->vaisseau.x - VITESSE;
-            print_sprite(&(world->vaisseau));
+            //print_sprite(&(world->vaisseau));
             }
         if(event->key.keysym.sym == SDLK_RIGHT){
-            printf("Déplacement vers le droite\n");
+            //printf("Déplacement vers le droite\n");
             world->vaisseau.x = world->vaisseau.x  + VITESSE;
-            print_sprite(&(world->vaisseau));
+            //print_sprite(&(world->vaisseau));
         }
         if(event->key.keysym.sym == SDLK_SPACE){
-            printf("Affichage du missile\n");
+            //printf("Affichage du missile\n");
             world->missile.x =  world->vaisseau.x + SHIP_SIZE/2 - MISSILE_SIZE/2 ;
             world->missile.y = world->vaisseau.y - SHIP_SIZE/2 ;
             world->missile.is_visible = 1;
             if(world->vaisseau.is_visible == 0){
                 world->missile.is_visible = 0;
             }
-            print_sprite(&(world->missile));
+            //print_sprite(&(world->missile));
         }
         if(event->key.keysym.sym == SDLK_ESCAPE){
             printf("Esc appuyé, FIN DU JEU\n");
+            printf("le nombre d'enemies sortir de l'écran est %i\n",depassement_bas_enemies(world));
             world->gameover = 1;
         }
 

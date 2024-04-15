@@ -35,7 +35,7 @@ typedef struct sprite_s sprite_t;
 
 struct world_s{
     sprite_t vaisseau; /*!< champ qui correspond au vaisseau */
-    sprite_t ennemi; /*!< champ qui correspond au vaisseau */
+    //sprite_t ennemi; /*!< champ qui correspond au vaisseau */
     sprite_t missile; /*!< champ qui correspond au missile */
     sprite_t enemies[NB_ENEMIES]; /*!< tableau de enemies */
     int gameover; /*!< Champ indiquant si l'on est à la fin du jeu */
@@ -54,8 +54,12 @@ void set_invisible(sprite_t* sprite);
 void print_sprite(sprite_t *sprite);
 void init_data(world_t * world);
 void depassement_gauche(sprite_t* sprite);
+void depassement_gauche_enemies(world_t* world);
 void depassement_bas_ennemi(sprite_t* sprite);
 void depassement_droite(sprite_t* sprite);
+int depassement_bas_enemies(world_t* world);
+void depassement_droite_enemies(world_t* world);
+void collision(world_t* world);
 int sprites_collide(sprite_t *sp2, sprite_t *sp1);
 void handle_sprites_collision(sprite_t *sp1, sprite_t *sp2);
 void clean_data(world_t *world);

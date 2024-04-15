@@ -52,6 +52,19 @@
 
 #define MISSILE_SIZE 8
 
+/**
+ * \brief Nombres d'ennemis
+*/
+
+#define NB_ENEMIES 5
+
+/**
+ * \brief la distance verticale entre deux ennemis
+*/
+
+#define VERTICAL_DIST 2 * SHIP_SIZE
+
+
 
 
 

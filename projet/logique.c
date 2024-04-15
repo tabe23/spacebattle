@@ -9,6 +9,8 @@
  #include "logique.h"
  #include "graphique.h"
  #include <math.h>
+ #include <time.h>
+ #include <stdlib.h>
 
  /**
 *@brief la fonction qui initialise le sprite avec les paramètres de position et sa vitesse de mouvement
@@ -59,11 +61,24 @@ void print_sprite(sprite_t *sprite){
 
 }
 
+
+/**
+*\brief fonction qui initialise les ennemis
+*\param world les données du monde
+*/
+void init_enemies(world_t *world){
+    srand(time(NULL));
+    for (int i=0; i < NB_ENEMIES;i++){
+        world->enemies[i].x = rand() % ((SCREEN_WIDTH - SHIP_SIZE/2)- SHIP_SIZE/2) + SHIP_SIZE/2 ;
+        world->enemies[i].y = -SHIP_SIZE/2 - i * VERTICAL_DIST;
+    }
+}
+
+
 /**
  * \brief La fonction initialise les données du monde du jeu
  * \param world les données du monde
  */
-
 
 void init_data(world_t * world){
     init_sprite( &(world->vaisseau) ,SCREEN_WIDTH/2 - SHIP_SIZE/2,SCREEN_HEIGHT - SHIP_SIZE -SHIP_SIZE/2 , SHIP_SIZE,SHIP_SIZE, 0 );
@@ -73,6 +88,7 @@ void init_data(world_t * world){
     init_sprite( &(world->missile) ,SCREEN_WIDTH/2 - MISSILE_SIZE/2,SCREEN_HEIGHT - (DISTANCE * SHIP_SIZE) - MISSILE_SIZE/2 , MISSILE_SIZE,MISSILE_SIZE, MISSLE_SPEED) ;
     print_sprite(&(world->missile));
     set_invisible(&(world->missile));
+    init_enemies(world);
     
 
     world->gameover = 0;
@@ -158,6 +174,18 @@ void handle_sprites_collision(sprite_t *sp1, sprite_t *sp2){
     }
 }
 
+/**
+ * \brief La fonction met à jour les données d'enemies en tenant compte de la physique du monde
+ * \param les données du monde
+ */
+void update_enemies(world_t* world){
+    /* Déplacement de l'ennemies */
+    for (int i = 0; i < NB_ENEMIES; i++){
+        world->enemies->y += world->enemies->vitesse;
+    }
+}
+
+
 
 /**
  * \brief La fonction met à jour les données en tenant compte de la physique du monde
@@ -193,7 +221,11 @@ void update_data(world_t *world){
 
     /*gerer la collision entre ennemi et missile*/
     handle_sprites_collision(&(world->missile), &(world->ennemi));
+
+    /*update des enemies*/
+    update_enemies(world);
 }
+
 
 
 /**
@@ -247,3 +279,4 @@ void handle_events(SDL_Event *event,world_t *world){
 
     }
 }
+

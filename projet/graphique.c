@@ -50,7 +50,7 @@ void apply_background(SDL_Renderer *renderer, textures_t *textures){
 
 
 /**
-*\brief fonction qui applique la texture texture associée au sprite sprite sur le renderer renderer à la position indiquée dans le sprite
+*\brief fonction qui applique la texture texture associée au sprite sur le renderer renderer à la position indiquée dans le sprite
 *\param renderer 
 *\param texture
 *\param sprite le vaisseau
@@ -58,6 +58,20 @@ void apply_background(SDL_Renderer *renderer, textures_t *textures){
 void apply_sprite(SDL_Renderer *renderer, SDL_Texture *texture, sprite_t *sprite){
     if (sprite->is_visible){
         apply_texture(texture,renderer,sprite->x,sprite->y);
+    }
+}
+
+/**
+*\brief fonction qui applique la texture texture associée au enemies sur le renderer renderer à la position indiquée dans le sprite
+*\param renderer 
+*\param texture
+*\param sprite le vaisseau
+*/
+void apply_enemies(SDL_Renderer *renderer, SDL_Texture *texture, world_t* world){
+    for(int i= 0;i < NB_ENEMIES;i++){
+        if (world->enemies[i].is_visible->is_visible){
+            apply_texture(texture,renderer,world->enemies[i].x,world->enemies[i].y);
+        }
     }
 }
 
@@ -85,6 +99,9 @@ void refresh_graphics(SDL_Renderer *renderer, world_t *world,textures_t *texture
 
      //affichage du missile
     apply_sprite(renderer,textures->missile,&(world->missile));
+
+    //affichage des enemies
+    apply_enemies(renderer,textures->ennemi,world->enemies);
     
     // on met à jour l'écran
     update_screen(renderer);

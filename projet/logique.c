@@ -12,6 +12,8 @@
  #include <time.h>
  #include <stdlib.h>
 
+ //commentaire de manu
+
  /**
 *@brief la fonction qui initialise le sprite avec les paramètres de position et sa vitesse de mouvement
 *\param sprite un sprite  

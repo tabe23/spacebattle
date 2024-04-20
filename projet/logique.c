@@ -12,8 +12,6 @@
  #include <time.h>
  #include <stdlib.h>
 
- //commentaire de manu
-
  /**
 *@brief la fonction qui initialise le sprite avec les paramètres de position et sa vitesse de mouvement
 *\param sprite un sprite  
@@ -247,6 +245,18 @@ void collision(world_t* world){
 }
 
 
+/**
+*\brief fonction qui implémente les règles du jeu
+*\param world les données du monde
+*/
+
+void compute_game(world_t* world){
+
+    //have to rearrange the collision fonction to a bool 
+
+}
+
+
 
 
 
@@ -351,7 +361,7 @@ void handle_events(SDL_Event *event,world_t *world){
         }
         if(event->key.keysym.sym == SDLK_ESCAPE){
             printf("Esc appuyé, FIN DU JEU\n");
-            printf("le nombre d'enemies sortir de l'écran est %i\n",depassement_bas_enemies(world));
+            //printf("le nombre d'enemies sortir de l'écran est %i\n",depassement_bas_enemies(world));
             world->gameover = 1;
         }
 

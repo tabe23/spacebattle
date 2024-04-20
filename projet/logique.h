@@ -11,6 +11,7 @@
 
  #include "sdl2-light.h"
  #include "data.h"
+ #include <stdbool.h>
 
 /**
  *@brief Répresentation pour stocker un vaisseau
@@ -38,6 +39,8 @@ struct world_s{
     //sprite_t ennemi; /*!< champ qui correspond au vaisseau */
     sprite_t missile; /*!< champ qui correspond au missile */
     sprite_t enemies[NB_ENEMIES]; /*!< tableau de enemies */
+    int score; /*!< champ qui determine le score du joueur et mettre à jour effectivement*/
+    bool etat_partie; /*!< champ qui correspond à l'état du partie*/
     int gameover; /*!< Champ indiquant si l'on est à la fin du jeu */
 
 };
@@ -62,6 +65,7 @@ void depassement_droite_enemies(world_t* world);
 void collision(world_t* world);
 int sprites_collide(sprite_t *sp2, sprite_t *sp1);
 void handle_sprites_collision(sprite_t *sp1, sprite_t *sp2);
+void compute_game(world_t* world);
 void clean_data(world_t *world);
 int is_game_over(world_t *world);
 void update_data(world_t *world);

@@ -251,8 +251,16 @@ void collision(world_t* world){
 */
 
 void compute_game(world_t* world){
-
-    //have to rearrange the collision fonction to a bool 
+    world->score = 0;
+    for (int i = 0; i < NB_ENEMIES; i++){
+        if(sprites_collide(&(world->vaisseau), &world->enemies[i])){
+            world->score = world->score;
+            world->etat_partie = 0;
+        }
+        if (sprites_collide(&(world->missile), &world->enemies[i])){
+            world->score +=1 ;
+        }
+    }
 
 }
 

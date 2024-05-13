@@ -89,7 +89,8 @@ void init_data(world_t * world){
     //print_sprite(&(world->missile));
     set_invisible(&(world->missile));
     init_enemies(world);
-    
+    world->score= 0;
+    world->etat_partie =0;
 
     world->gameover = 0;
     
@@ -250,18 +251,38 @@ void collision(world_t* world){
 *\param world les données du monde
 */
 
-void compute_game(world_t* world){
-    world->score = 0;
-    for (int i = 0; i < NB_ENEMIES; i++){
-        if(sprites_collide(&(world->vaisseau), &world->enemies[i])){
-            world->score = world->score;
-            world->etat_partie = 0;
+void compute_game(world_t* world) {
+    int enemies_killed = 0; // Track the number of enemies killed
+
+    for (int i = 0; i < NB_ENEMIES; i++) {
+        if (sprites_collide(&(world->missile), &(world->enemies[i]))) {
+            // Enemy killed
+            enemies_killed++;
+            world->score++; // Increment score for each enemy killed
         }
-        if (sprites_collide(&(world->missile), &world->enemies[i])){
-            world->score +=1 ;
+
+        if (sprites_collide(&(world->vaisseau), &(world->enemies[i]))) {
+            // Game over condition
+            world->score = 0;
+            world->etat_partie = 1;
+            return; // Exit function
+        }
+
+        if (!(sprites_collide(&(world->vaisseau), &(world->enemies[i]))) && depassement_bas_enemies(world) > 0) {
+            // Additional game over condition
+            world->etat_partie = 1;
+            return; // Exit function
         }
     }
 
+    // Check if all enemies are killed
+    if (enemies_killed == NB_ENEMIES) {
+        world->score *= 2; // Double the score if all enemies are killed
+        world->etat_partie = 1;
+    }
+
+    // Print the final score
+    printf("your total score is %d\n", world->score);
 }
 
 
@@ -318,6 +339,10 @@ void update_data(world_t *world){
 
     //collisions
     collision(world);
+
+    //Implementation de regles de jeu
+    compute_game(world);
+   
 
 
 }

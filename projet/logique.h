@@ -40,7 +40,7 @@ struct world_s{
     sprite_t missile; /*!< champ qui correspond au missile */
     sprite_t enemies[NB_ENEMIES]; /*!< tableau de enemies */
     int score; /*!< champ qui determine le score du joueur et mettre à jour effectivement*/
-    bool etat_partie; /*!< champ qui correspond à l'état du partie*/
+    int etat_partie; /*!< champ qui correspond à l'état du partie*/
     int gameover; /*!< Champ indiquant si l'on est à la fin du jeu */
 
 };

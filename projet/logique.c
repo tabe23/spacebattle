@@ -213,16 +213,26 @@ void depassement_droite_enemies(world_t* world){
 *\brief fonction qui gère les dépassements de limites d'enemies du lécran en bas
 *\param world les données du monde
 */
-int depassement_bas_enemies(world_t* world){
-    int cpt = 0;
-    for (int i = 0; i < NB_ENEMIES; i++){
-        if (world->enemies[i].y > SCREEN_HEIGHT - SHIP_SIZE){
-            cpt ++;
+void depassement_bas_enemies(world_t* world, sprite_t * sprite){
+    
+        if (world->enemies[i].y > SCREEN_HEIGHT - SHIP_SIZE && world->enemies[i].is_visible == 1){
+            world->enemies[i].is_visible = 0;
+            world->nb_enemies_depasse ++;
         }
-    }
-    return cpt;
-
+    
 }
+
+/**
+*\brief fonction qui compte les dépassements de limites d'enemies du lécran en bas
+*\param world les données du monde
+*/
+int cpt_depassement_bas(world_t* world){
+    int cpt = world->nb_enemies_depasse;
+    return cpt;
+}
+
+
+
 
 /**
 *\brief fonction qui gère la collision entre vaisseau,enemies et missile
@@ -245,47 +255,54 @@ void collision(world_t* world){
     }
 }
 
+/**
+*\brief fonction qui compte des enemies invisible
+*\param world les données du monde
+*/
+/*
+int compteur (world_t * world){
+    int res = !(depassement_bas_enemies(world))
+    int score= NB_ENEMIES - world->nb_enemies_depasse ;
+    return score;
+}
+*/
+
 
 /**
 *\brief fonction qui implémente les règles du jeu
 *\param world les données du monde
 */
-
+/*
 void compute_game(world_t* world) {
-    int enemies_killed = 0; // Track the number of enemies killed
-
-    for (int i = 0; i < NB_ENEMIES; i++) {
-        if (sprites_collide(&(world->missile), &(world->enemies[i]))) {
-            // Enemy killed
-            enemies_killed++;
-            world->score++; // Increment score for each enemy killed
-        }
-
-        if (sprites_collide(&(world->vaisseau), &(world->enemies[i]))) {
-            // Game over condition
-            world->score = 0;
+    if (world->etat_partie == 0){
+        //cas perdu
+        if (world->vaisseau.is_visible == 0){
             world->etat_partie = 1;
-            return; // Exit function
+            world->score=0;
+            printf("vous avez perdu, collision entre vaisseau et ennemi \n");
         }
-
-        if (!(sprites_collide(&(world->vaisseau), &(world->enemies[i]))) && depassement_bas_enemies(world) > 0) {
-            // Additional game over condition
-            world->etat_partie = 1;
-            return; // Exit function
+        else{
+            //calcul du score
+            printf("Votre score est %d\n", world->score);
+            if (depassement_bas_enemies(world) == 0){
+                world->etat_partie = 2;
+                score *=2 ;
+                printf("Gagné\n");
+            }
+            else{
+                //cas ou il est vivant
+                
+                
+                }
+            }
         }
+       
     }
 
-    // Check if all enemies are killed
-    if (enemies_killed == NB_ENEMIES) {
-        world->score *= 2; // Double the score if all enemies are killed
-        world->etat_partie = 1;
-    }
-
-    // Print the final score
-    printf("your total score is %d\n", world->score);
+    
 }
 
-
+*/
 
 
 

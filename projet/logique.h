@@ -41,6 +41,7 @@ struct world_s{
     sprite_t enemies[NB_ENEMIES]; /*!< tableau de enemies */
     int score; /*!< champ qui determine le score du joueur et mettre à jour effectivement*/
     int etat_partie; /*!< champ qui correspond à l'état du partie*/
+    int nb_enemies_depasse; // champ qui correspond au nb d'enemies dépassé
     int gameover; /*!< Champ indiquant si l'on est à la fin du jeu */
 
 };
@@ -60,11 +61,13 @@ void depassement_gauche(sprite_t* sprite);
 void depassement_gauche_enemies(world_t* world);
 void depassement_bas_ennemi(sprite_t* sprite);
 void depassement_droite(sprite_t* sprite);
-int depassement_bas_enemies(world_t* world);
+void depassement_bas_enemies(world_t* world, sprite_t * sprite);
 void depassement_droite_enemies(world_t* world);
+int cpt_depassement_bas(world_t* world);
 void collision(world_t* world);
 int sprites_collide(sprite_t *sp2, sprite_t *sp1);
 void handle_sprites_collision(sprite_t *sp1, sprite_t *sp2);
+int compteur (world_t * world);
 void compute_game(world_t* world);
 void clean_data(world_t *world);
 int is_game_over(world_t *world);

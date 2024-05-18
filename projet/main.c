@@ -7,6 +7,7 @@
  */
 
 #include "sdl2-light.h"
+ #include "sdl2-ttf-light.h"
 #include "data.h"
 #include "graphique.h"
 #include "logique.h"

@@ -7,6 +7,7 @@
  */
 
 #include "sdl2-light.h"
+#include "sdl2-ttf-light.h"
 #include "data.h"
 #include "logique.h"
 #ifndef GRAPHIQUE_H
@@ -21,6 +22,7 @@ struct textures_s{
     SDL_Texture* vaisseau; /*!< Texture liée a l'image du vaisseau */
     SDL_Texture* ennemi; /*!< Texture liée a l'image d'ennemi */
     SDL_Texture* missile; /*!< Texture liée a l'image du missile*/
+    TTF_Font* font;
 };
 
 

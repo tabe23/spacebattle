@@ -10,6 +10,7 @@
  #define LOGIQUE_H
 
  #include "sdl2-light.h"
+  #include "sdl2-ttf-light.h"
  #include "data.h"
  #include <stdbool.h>
 
@@ -41,7 +42,7 @@ struct world_s{
     sprite_t enemies[NB_ENEMIES]; /*!< tableau de enemies */
     int score; /*!< champ qui determine le score du joueur et mettre à jour effectivement*/
     int etat_partie; /*!< champ qui correspond à l'état du partie*/
-    int nb_enemies_depasse; // champ qui correspond au nb d'enemies dépassé
+    int temps_dattend; /*!< Champ qui correspond au temps d'attends avant la fermeture du jeu(iterations)*/
     int gameover; /*!< Champ indiquant si l'on est à la fin du jeu */
 
 };
@@ -67,7 +68,12 @@ int cpt_depassement_bas(world_t* world);
 void collision(world_t* world);
 int sprites_collide(sprite_t *sp2, sprite_t *sp1);
 void handle_sprites_collision(sprite_t *sp1, sprite_t *sp2);
-int compteur (world_t * world);
+int compteur_score(world_t * world);
+int cpt_enemies_visible_dans_ecran(world_t* world);
+int cpt_enemies_invisible(world_t* world);
+int cpt_enemies_dans_ecran(world_t* world);
+bool handle_sprites_collision_bool(sprite_t *sp1, sprite_t *sp2);
+bool cpt_enemies_dans_ecran_bool(sprite_t * sprite);
 void compute_game(world_t* world);
 void clean_data(world_t *world);
 int is_game_over(world_t *world);

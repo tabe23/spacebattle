@@ -91,6 +91,7 @@ void init_data(world_t * world){
     init_enemies(world);
     world->score= 0;
     world->etat_partie =0;
+    
 
     world->gameover = 0;
     
@@ -214,10 +215,8 @@ void depassement_droite_enemies(world_t* world){
 *\param world les données du monde
 */
 void depassement_bas_enemies(world_t* world, sprite_t * sprite){
-    
-        if (world->enemies[i].y > SCREEN_HEIGHT - SHIP_SIZE && world->enemies[i].is_visible == 1){
-            world->enemies[i].is_visible = 0;
-            world->nb_enemies_depasse ++;
+        if (sprite->y > SCREEN_HEIGHT - SHIP_SIZE && sprite->is_visible == 1){
+            sprite->is_visible = 0;
         }
     
 }
@@ -227,10 +226,102 @@ void depassement_bas_enemies(world_t* world, sprite_t * sprite){
 *\param world les données du monde
 */
 int cpt_depassement_bas(world_t* world){
-    int cpt = world->nb_enemies_depasse;
+    int cpt = 0;
+    for(int i = 0; i < NB_ENEMIES; i++){
+        if (world->enemies[i].y > SCREEN_HEIGHT - SHIP_SIZE ){
+           cpt ++;
+        }
+    }
+    //printf("nombre enemies depasse ecran est %d\n",cpt);
+   return cpt;
+}
+
+/**
+*\brief fonction qui compte le nombre d'enemies invisible
+*\param world les données du monde
+*/
+int cpt_enemies_invisible(world_t* world){
+    int cpt = 0;
+    for(int i = 0; i < NB_ENEMIES; i++){
+        if(world->enemies[i].is_visible == 0){
+            cpt ++;
+        }
+    }
     return cpt;
 }
 
+/**
+*\brief fonction qui compte le nombre d'enemies invisible et visble dans l'ecran actuel du jeu
+*\param world les données du monde
+*/
+int cpt_enemies_dans_ecran(world_t* world){
+    int cpt = 0;
+    for(int i = 0; i < NB_ENEMIES; i++){
+        if(world->enemies[i].y > 0 ){
+            cpt ++;
+        }
+    }
+    //printf("nombre enemies dans ecran est %d\n",cpt);
+    return cpt;
+}
+
+/**
+*\brief fonction qui compte le nombre d'enemies invisible  dans l'ecran actuel du jeu
+*\param world les données du monde
+*/
+int cpt_enemies_visible_dans_ecran(world_t* world){
+    int cpt = 0;
+    for(int i = 0; i < NB_ENEMIES; i++){
+        if(world->enemies[i].y > 0  && world->enemies[i].is_visible == 1){
+            cpt ++;
+        }
+    }
+    //printf("nombre enemies dans ecran est %d\n",cpt);
+    return cpt;
+}
+
+/**
+*\brief fonction bool d'enemies dand l'ecran
+*\param world les données du monde
+*/
+bool cpt_enemies_dans_ecran_bool(sprite_t * sprite){
+    if(sprite->y > 0 && sprite->y < SCREEN_HEIGHT){
+        return 1;
+    }
+    else{
+        return 0;
+    }
+}
+
+/**
+*\brief fonction bool de handle sprite
+*\param sp1 le premier sprite
+*\param sp2 la deuxieme sprite
+*/
+bool handle_sprites_collision_bool(sprite_t *sp1, sprite_t *sp2){
+    if (sp1->is_visible == 1 && sp2->is_visible == 1 && sprites_collide(sp1,sp2)){
+        sp1->is_visible = 0;
+        sp2->is_visible = 0;
+        return 1;
+    }
+    else{
+        return 0;
+    }
+}
+
+/**
+*\brief fonction qui compte le score du joueur
+*\param world les données du monde
+*/
+
+int compteur_score(world_t * world){
+    int cpt;
+    int a = cpt_enemies_dans_ecran(world);
+    int b = cpt_enemies_visible_dans_ecran(world);
+    cpt = a-b;
+    //printf("your main score is %d\n",cpt);
+    return cpt - 1;
+}
 
 
 
@@ -255,54 +346,77 @@ void collision(world_t* world){
     }
 }
 
-/**
-*\brief fonction qui compte des enemies invisible
-*\param world les données du monde
-*/
-/*
-int compteur (world_t * world){
-    int res = !(depassement_bas_enemies(world))
-    int score= NB_ENEMIES - world->nb_enemies_depasse ;
-    return score;
-}
-*/
-
 
 /**
 *\brief fonction qui implémente les règles du jeu
 *\param world les données du monde
 */
-/*
+
 void compute_game(world_t* world) {
-    if (world->etat_partie == 0){
-        //cas perdu
-        if (world->vaisseau.is_visible == 0){
+    if (world->etat_partie == 0) {  // If the game is ongoing
+        for (int i = 0; i < NB_ENEMIES; i++) {
+            if (world->vaisseau.is_visible == 0) {  // If the player has lost
+                world->etat_partie = 1;
+                printf("You lost\n");
+                printf("Your current score was %d\n", compteur_score(world));
+                printf("Your score was reset to 0\n");
+                break;
+            }
+
+            if (compteur_score(world) == NB_ENEMIES && world->vaisseau.is_visible == 1) {  // If the player has won
+                world->etat_partie = 1;
+                printf("You Won\n");
+                printf("Your Final score has been doubled to %d\n", compteur_score(world) * 2);
+                break;
+            }
+        }
+
+        // Check if the player didn't lose but failed to kill all enemies
+        if (world->etat_partie == 0 && world->vaisseau.is_visible == 1 && cpt_enemies_dans_ecran(world) == 0 && cpt_depassement_bas(world) > 0) {
             world->etat_partie = 1;
-            world->score=0;
-            printf("vous avez perdu, collision entre vaisseau et ennemi \n");
+            printf("You didn't die but you failed to kill all enemies\n");
+            printf("Your current score is %d\n", compteur_score(world));
         }
-        else{
-            //calcul du score
-            printf("Votre score est %d\n", world->score);
-            if (depassement_bas_enemies(world) == 0){
-                world->etat_partie = 2;
-                score *=2 ;
-                printf("Gagné\n");
-            }
-            else{
-                //cas ou il est vivant
-                
-                
-                }
-            }
-        }
-       
     }
 
-    
+    // Additional check if the game is over and not all enemies were killed
+    if (world->etat_partie == 1 && compteur_score(world) < NB_ENEMIES) {
+        //printf("Game over and not all enemies were killed\n");
+        //printf("Your final score is %d\n", compteur_score(world));
+    }
+
+    /*
+    if (world->etat_partie == 1) {
+        // Increment the counter for iterations after the game ends
+        world->temps_dattend ++;
+
+        // Display game over message only once
+        if (world->temps_dattend == 1) {
+            if (compteur_score(world) < NB_ENEMIES) {
+                //printf("Game over and not all enemies were killed\n");
+                //printf("Your final score is %d\n", compteur_score(world));
+            }
+        }
+
+        // Check if the wait period is over
+        if (world->temps_dattend >= WAIT_ITERATIONS) {
+            world->gameover = 1;  
+        }
+    }
+    */
+
+    if (world->etat_partie == 1) {
+        world->gameover = 1;
+    }
 }
 
-*/
+
+
+
+
+
+
+
 
 
 
@@ -359,6 +473,7 @@ void update_data(world_t *world){
 
     //Implementation de regles de jeu
     compute_game(world);
+    
    
 
 

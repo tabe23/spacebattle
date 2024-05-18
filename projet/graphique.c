@@ -19,6 +19,7 @@ void clean_textures(textures_t *textures){
     clean_texture(textures->vaisseau);
     clean_texture(textures->ennemi);
     clean_texture(textures->missile);
+    clean_font(textures->font);
 }
 
 /**
@@ -32,6 +33,7 @@ void  init_textures(SDL_Renderer *renderer, textures_t *textures){
     textures->vaisseau = load_image( "ressources/spaceship.bmp",renderer);
     textures->ennemi = load_image( "ressources/enemy.bmp",renderer);
     textures->missile = load_image( "ressources/missile.bmp",renderer);
+    textures->font = load_font("arial.ttf",14);
     
 }
 
@@ -103,6 +105,8 @@ void refresh_graphics(SDL_Renderer *renderer, world_t *world,textures_t *texture
      //affichage des enemies
     apply_enemies(renderer,textures->ennemi,world);
 
+    //affichagge du score du joueur
+    apply_text(renderer,10,10,10,10,"SCORE: ",textures->font);
 
 
     
@@ -138,4 +142,5 @@ void init(SDL_Window **window, SDL_Renderer ** renderer, textures_t *textures, w
     init_sdl(window,renderer,SCREEN_WIDTH, SCREEN_HEIGHT);
     init_data(world);
     init_textures(*renderer,textures);
+    init_ttf();
 }

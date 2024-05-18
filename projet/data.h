@@ -56,13 +56,20 @@
  * \brief Nombres d'ennemis
 */
 
-#define NB_ENEMIES 10
+#define NB_ENEMIES 5
 
 /**
  * \brief la distance verticale entre deux ennemis
 */
 
 #define VERTICAL_DIST 2 * SHIP_SIZE
+
+/**
+ * \brief la distance nombre d'iterations avant la fermeture du jeu
+*/
+
+#define WAIT_ITERATIONS 120  //2 seconds 60FPS 
+
 
 
 

@@ -30,7 +30,7 @@ void clean_textures(textures_t *textures){
 */
 
 void  init_textures(SDL_Renderer *renderer, textures_t *textures){
-    textures->background = load_image( "ressources/space-background.bmp",renderer);
+    textures->background = load_image( "/home/profil/tabeojon1u/Bureau/Espace-Etudiant/git/methodo2024-ispi-tp-ei3-tabe-tchente/projet/ressources/background-two.bmp",renderer);
     textures->vaisseau = load_image( "ressources/spaceship.bmp",renderer);
     textures->ennemi = load_image( "ressources/enemy.bmp",renderer);
     textures->missile = load_image( "ressources/missile.bmp",renderer);
@@ -85,15 +85,16 @@ void apply_enemies(SDL_Renderer *renderer, SDL_Texture *texture, world_t * world
 *\param world les données du monde
 */
 void apply_message(SDL_Renderer *renderer, TTF_Font *font, world_t * world){
-   
-    char message_score[1000];
-    int sc = compteur_score(world);
-    sprintf(message_score,"SCORE: %d",sc);
-    apply_text(renderer,10,10,100,50,message_score,font);
+    if (world->etat_partie == 0){
+        char message_score[1000];
+        int sc = compteur_score(world);
+        sprintf(message_score,"SCORE: %d",sc);
+        apply_text(renderer,10,10,100,50,message_score,font);
+    }
 
     if (world->etat_partie == 2){
         char end[] = "GAME OVER!!!";
-        apply_text(renderer,SCREEN_WIDTH/2 -50 ,SCREEN_HEIGHT/2- 50,100,50,message_score,font);
+        apply_text(renderer,SCREEN_WIDTH/2 -50 ,SCREEN_HEIGHT/2- 50,100,50,end,font);
     }
     
 }

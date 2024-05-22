@@ -30,7 +30,7 @@ void clean_textures(textures_t *textures){
 */
 
 void  init_textures(SDL_Renderer *renderer, textures_t *textures){
-    textures->background = load_image("ressources/background-two.bmp",renderer);
+    textures->background = load_image("/home/profil/tabeojon1u/Bureau/Espace-Etudiant/git/methodo2024-ispi-tp-ei3-tabe-tchente/projet/ressources/picture.bmp",renderer);
     textures->vaisseau = load_image( "ressources/spaceship.bmp",renderer);
     textures->ennemi = load_image( "ressources/enemy.bmp",renderer);
     textures->missile = load_image( "ressources/missile.bmp",renderer);

@@ -12,12 +12,12 @@
 /**
  * \brief Largeur de l'écran de jeu
  */
-#define SCREEN_WIDTH 300
+#define SCREEN_WIDTH 2450
 
 /**
  * \brief Hauteur de l'écran de jeu
  */
-#define SCREEN_HEIGHT 480
+#define SCREEN_HEIGHT 1350
 
 /**
  * \brief Vitesse du missile
@@ -27,7 +27,7 @@
 /**
  * \brief Vitesse de mouvement du sprite
  */
-#define VITESSE 5
+#define VITESSE 20
 
 /**
  * \brief Vitesse de mouvement d'ennemi'
@@ -56,7 +56,7 @@
  * \brief Nombres d'ennemis
 */
 
-#define NB_ENEMIES 3
+#define NB_ENEMIES 20
 
 /**
  * \brief la distance verticale entre deux ennemis

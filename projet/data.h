@@ -32,7 +32,7 @@
 /**
  * \brief Vitesse de mouvement d'ennemi'
  */
-#define ENEMY_SPEED 2
+#define ENEMY_SPEED 1
 
 /**
  * \brief Taille d'un vaisseau
@@ -56,7 +56,7 @@
  * \brief Nombres d'ennemis
 */
 
-#define NB_ENEMIES 5
+#define NB_ENEMIES 6
 
 /**
  * \brief la distance verticale entre deux ennemis

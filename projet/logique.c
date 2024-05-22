@@ -320,7 +320,7 @@ int compteur_score(world_t * world){
     int b = cpt_enemies_visible_dans_ecran(world);
     cpt = a-b;
     //printf("your main score is %d\n",cpt);
-    return cpt - 1;
+    return cpt ;
 }
 
 
@@ -354,37 +354,38 @@ void collision(world_t* world){
 
 void compute_game(world_t* world) {
     if (world->etat_partie == 0) {  // If the game is ongoing
-        for (int i = 0; i < NB_ENEMIES; i++) {
-            if (world->vaisseau.is_visible == 0) {  // If the player has lost
-                world->etat_partie = 1;
-                printf("You lost\n");
-                printf("Your current score was %d\n", compteur_score(world));
-                printf("Your score was reset to 0\n");
-                break;
-            }
-
-            if (compteur_score(world) == NB_ENEMIES && world->vaisseau.is_visible == 1) {  // If the player has won
-                world->etat_partie = 1;
-                printf("You Won\n");
-                printf("Your Final score has been doubled to %d\n", compteur_score(world) * 2);
-                break;
-            }
-        }
-
-        // Check if the player didn't lose but failed to kill all enemies
-        if (world->etat_partie == 0 && world->vaisseau.is_visible == 1 && cpt_enemies_dans_ecran(world) == 0 && cpt_depassement_bas(world) > 0) {
+        
+        if (world->vaisseau.is_visible == 0) {  // If the player has lost
             world->etat_partie = 1;
-            printf("You didn't die but you failed to kill all enemies\n");
-            printf("Your current score is %d\n", compteur_score(world));
+            printf("You lost\n");
+            printf("Your current score was %d\n", compteur_score(world)-1);
+            printf("Your score was reset to 0\n");
+            
         }
+        else{
+            int sc = compteur_score(world);
+            if(cpt_enemies_invisible(world) == NB_ENEMIES){
+                if (cpt_depassement_bas(world) == 0) {  // If the player has won
+                world->etat_partie = 2;
+                printf("You Won\n");
+                printf("Your Final score has been doubled to %d\n", sc* 2);
+                
+                }
+                else{
+                    // Check if the player didn't lose but failed to kill all enemies
+                    world->etat_partie = 3;
+                    printf("You didn't die but you failed to kill all enemies\n");
+                    printf("Your current score is %d\n", compteur_score(world));
+                
+                }
+            }
+           
+        }
+       
     }
-
-    // Additional check if the game is over and not all enemies were killed
-    if (world->etat_partie == 1 && compteur_score(world) < NB_ENEMIES) {
-        //printf("Game over and not all enemies were killed\n");
-        //printf("Your final score is %d\n", compteur_score(world));
-    }
-
+    else{
+       world->gameover = 1;
+   
     /*
     if (world->etat_partie == 1) {
         // Increment the counter for iterations after the game ends
@@ -404,10 +405,9 @@ void compute_game(world_t* world) {
         }
     }
     */
-
-    if (world->etat_partie == 1) {
-        world->gameover = 1;
     }
+
+    
 }
 
 

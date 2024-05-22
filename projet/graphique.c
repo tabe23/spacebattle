@@ -7,6 +7,7 @@
  */
 
  #include "graphique.h"
+ #include "sdl2-ttf-light.h"
 
 
 /**
@@ -77,6 +78,22 @@ void apply_enemies(SDL_Renderer *renderer, SDL_Texture *texture, world_t * world
     }
 }
 
+/**
+*\brief fonction qui affiche les texts sur l'ecran du jeu
+*\param renderer 
+*\param font
+*\param world les données du monde
+*/
+void apply_message(SDL_Renderer *renderer, TTF_Font *font, world_t * world){
+   
+    char message_score[1000];
+    int sc = compteur_score(world);
+    sprintf(message_score,"SCORE: %d",sc);
+
+    apply_text(renderer,10,10,100,50,message_score,font);
+
+}
+
 
 /**
  * \brief La fonction rafraichit l'écran en fonction de l'état des données du monde
@@ -105,8 +122,8 @@ void refresh_graphics(SDL_Renderer *renderer, world_t *world,textures_t *texture
      //affichage des enemies
     apply_enemies(renderer,textures->ennemi,world);
 
-    //affichagge du score du joueur
-    apply_text(renderer,10,10,10,10,"SCORE: ",textures->font);
+    //affichagge du texts
+    apply_message(renderer,textures->font,world);
 
 
     
@@ -139,8 +156,9 @@ void clean(SDL_Window *window, SDL_Renderer * renderer, textures_t *textures, wo
  */
 
 void init(SDL_Window **window, SDL_Renderer ** renderer, textures_t *textures, world_t * world){
+     init_ttf();
     init_sdl(window,renderer,SCREEN_WIDTH, SCREEN_HEIGHT);
     init_data(world);
     init_textures(*renderer,textures);
-    init_ttf();
+   
 }

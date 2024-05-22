@@ -378,6 +378,8 @@ void compute_game(world_t* world) {
        
     }
     else{
+        pause(2500);
+        
        world->gameover = 1;
         /*
         // Increment the counter for iterations after the game ends

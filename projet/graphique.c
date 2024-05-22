@@ -89,9 +89,13 @@ void apply_message(SDL_Renderer *renderer, TTF_Font *font, world_t * world){
     char message_score[1000];
     int sc = compteur_score(world);
     sprintf(message_score,"SCORE: %d",sc);
-
     apply_text(renderer,10,10,100,50,message_score,font);
 
+    if (world->etat_partie == 2){
+        char end[] = "GAME OVER!!!";
+        apply_text(renderer,SCREEN_WIDTH/2 -50 ,SCREEN_HEIGHT/2- 50,100,50,message_score,font);
+    }
+    
 }
 
 

@@ -35,7 +35,7 @@ int main(int argc, char* args[]) {
         handle_events(&event, &world);
         
         // Mise à jour des données liées à la physique du monde
-        update_data(&world);
+        update_data(&world, &textures, renderer); // Passe les textures et le renderer pour les effets de collision
         
         // Rafraîchissement de l'écran
         refresh_graphics(renderer, &world, &textures, 0, 0); // Passe 0 pour indiquer que ce n'est pas la page de bienvenue

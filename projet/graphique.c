@@ -35,6 +35,7 @@ void  init_textures(SDL_Renderer *renderer, textures_t *textures){
     textures->ennemi = load_image( "ressources/enemy.bmp",renderer);
     textures->missile = load_image( "ressources/missile.bmp",renderer);
     textures->font = load_font("Times_New_Roman.ttf",14);
+    textures->explosion = load_image("/home/profil/tabeojon1u/Bureau/git/methodo2024-ispi-tp-ei3-tabe-tchente/projet/ressources/explosion.bmp",renderer);
     
 }
 
@@ -160,6 +161,21 @@ void animate_welcome(SDL_Renderer *renderer, textures_t *textures) {
     refresh_graphics(renderer, NULL, textures, 1, 0); // Affiche la page de bienvenue en position finale
     SDL_Delay(1000);
 }
+
+/**
+ * \brief Affiche une explosion à la position spécifiée
+ * \param renderer le renderer
+ * \param x la position x de l'explosion
+ * \param y la position y de l'explosion
+ * \param textures les textures du jeu
+ */
+void trigger_explosion(SDL_Renderer *renderer, int x, int y, textures_t *textures) {
+    // Affiche l'explosion (supposons que vous avez une texture d'explosion)
+    apply_texture(textures->explosion, renderer, x, y);
+    update_screen(renderer);
+    SDL_Delay(50); // Pause pour que l'explosion soit visible pendant un court moment
+}
+
 
 
 

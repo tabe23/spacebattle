@@ -13,6 +13,11 @@
   #include "sdl2-ttf-light.h"
  #include "data.h"
  #include <stdbool.h>
+ //#include "graphique.h"
+
+ // Forward declaration of textures_t
+typedef struct textures_s textures_t;
+
 
 /**
  *@brief Répresentation pour stocker un vaisseau
@@ -66,7 +71,7 @@ void depassement_droite(sprite_t* sprite);
 void depassement_bas_enemies(world_t* world, sprite_t * sprite);
 void depassement_droite_enemies(world_t* world);
 int cpt_depassement_bas(world_t* world);
-void collision(world_t* world);
+void collision(world_t* world, textures_t *textures, SDL_Renderer *renderer);
 int sprites_collide(sprite_t *sp2, sprite_t *sp1);
 void handle_sprites_collision(sprite_t *sp1, sprite_t *sp2);
 int compteur_score(world_t * world);
@@ -78,7 +83,7 @@ bool cpt_enemies_dans_ecran_bool(sprite_t * sprite);
 void compute_game(world_t* world);
 void clean_data(world_t *world);
 int is_game_over(world_t *world);
-void update_data(world_t *world);
+void update_data(world_t *world, textures_t *textures, SDL_Renderer *renderer);
 void handle_events(SDL_Event *event,world_t *world);
 void init_enemies(world_t *world);
 void update_enemies(world_t* world);

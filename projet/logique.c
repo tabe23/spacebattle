@@ -320,22 +320,28 @@ int compteur_score(world_t * world){
 *\brief fonction qui gère la collision entre vaisseau,enemies et missile
 *\param world les données du monde
 */
-void collision(world_t* world){
+void collision(world_t* world, textures_t *textures, SDL_Renderer *renderer){
     for (int i = 0; i < NB_ENEMIES; i++){
         /*collision de sprites entre enemies et vaisseau*/
         sprites_collide(&(world->vaisseau), &world->enemies[i]);
+        if (sprites_collide(&(world->vaisseau), &world->enemies[i]) && world->enemies[i].is_visible == 1){
+            /*image d'explosion*/
+            trigger_explosion(renderer, world->vaisseau.x, world->vaisseau.y, textures);
+        }
 
         /*gerer la collision entre enemies et vaisseau*/
         handle_sprites_collision(&(world->vaisseau), &world->enemies[i]);
-        
+
 
         /*collision de sprites entre enemies et missile*/
         sprites_collide(&(world->missile), &world->enemies[i]);
-
+        if (sprites_collide(&(world->missile), &world->enemies[i]) && world->enemies[i].is_visible == 1){
+            /*image d'explosion*/
+            trigger_explosion(renderer, world->enemies[i].x, world->enemies[i].y, textures);
+        }
+        
         /*gerer la collision entre enemies et missile*/
         handle_sprites_collision(&(world->missile), &world->enemies[i]);
-
-        
     }
 }
 
@@ -387,13 +393,12 @@ void compute_game(world_t* world) {
      
 }
 
-
 /**
  * \brief La fonction met à jour les données en tenant compte de la physique du monde
  * \param les données du monde
  */
 
-void update_data(world_t *world){
+void update_data(world_t *world, textures_t *textures, SDL_Renderer *renderer){
     /* Déplacement de l'ennemi */
     //world->ennemi.y = world->ennemi.y + world->ennemi.vitesse;
     //print_sprite(&(world->ennemi));
@@ -437,7 +442,7 @@ void update_data(world_t *world){
     //printf("le nombre d'enemies sortir de l'écran est %i\n",depassement_bas_enemies(world));
 
     //collisions
-    collision(world);
+    collision(world,textures, renderer);
 
     //Implementation de regles de jeu
     compute_game(world);

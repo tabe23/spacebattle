@@ -201,5 +201,5 @@ void init(SDL_Window **window, SDL_Renderer **renderer, textures_t *textures, wo
     init_textures(*renderer, textures);
     
     // Charger la texture du fond de la page de bienvenue
-    textures->welcome_background = load_image("ressources/space-background.bmp", *renderer);
+    textures->welcome_background = load_image("/home/profil/tabeojon1u/Bureau/git/methodo2024-ispi-tp-ei3-tabe-tchente/projet/ressources/welcome_background.bmp", *renderer);
 }

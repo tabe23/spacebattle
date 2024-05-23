@@ -35,7 +35,7 @@ void  init_textures(SDL_Renderer *renderer, textures_t *textures){
     textures->ennemi = load_image( "ressources/enemy.bmp",renderer);
     textures->missile = load_image( "ressources/missile.bmp",renderer);
     textures->font = load_font("Times_New_Roman.ttf",14);
-    textures->explosion = load_image("/home/profil/tabeojon1u/Bureau/git/methodo2024-ispi-tp-ei3-tabe-tchente/projet/ressources/explosion.bmp",renderer);
+    textures->explosion = load_image("ressources/explosion.bmp",renderer);
     
 }
 

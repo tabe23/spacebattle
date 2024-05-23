@@ -56,7 +56,7 @@
  * \brief Nombres d'ennemis
 */
 
-#define NB_ENEMIES 3
+#define NB_ENEMIES 50
 
 /**
  * \brief la distance verticale entre deux ennemis

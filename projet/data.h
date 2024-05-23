@@ -65,7 +65,7 @@
 #define VERTICAL_DIST 2 * SHIP_SIZE
 
 /**
- * \brief le temps d'attend avant la fermeture du fenetre du jeu
+ * \brief le temps d'attente avant la fermeture du fenetre du jeu
 */
 
 #define WAIT_ITERATIONS 2500  

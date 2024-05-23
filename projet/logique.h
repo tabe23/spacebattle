@@ -42,7 +42,7 @@ struct world_s{
     sprite_t enemies[NB_ENEMIES]; /*!< tableau de enemies */
     int score; /*!< champ qui determine le score du joueur et mettre à jour effectivement*/
     int etat_partie; /*!< champ qui correspond à l'état du partie*/
-    int cpt_outgone;
+  int cpt_outgone; /*!<champ qui comptent le nombre d'ennemi qui sont sortis de l'écran*/
     int level; /*Champs qui correspond au niveau du jeu*/
     int gameover; /*!< Champ indiquant si l'on est à la fin du jeu */
 

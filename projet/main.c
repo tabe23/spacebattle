@@ -13,8 +13,6 @@
 #include "logique.h"
 
 
-
-
 /**
  *  \brief programme principal qui implémente la boucle du jeu
  */
@@ -28,9 +26,8 @@ int main(int argc, char* args[]) {
     // Initialisation du jeu
     init(&window, &renderer, &textures, &world);
     
-    // Afficher la page de bienvenue
-    refresh_graphics(renderer, &world, &textures, 1);
-    SDL_Delay(2000); // Attendre 3 secondes avant de commencer le jeu
+    // Animer la page de bienvenue
+    animate_welcome(renderer, &textures);
 
     while (!is_game_over(&world)) { // Tant que le jeu n'est pas fini
         
@@ -41,7 +38,7 @@ int main(int argc, char* args[]) {
         update_data(&world);
         
         // Rafraîchissement de l'écran
-        refresh_graphics(renderer, &world, &textures, 0); // Pass 0 to indicate it's not the welcome page
+        refresh_graphics(renderer, &world, &textures, 0, 0); // Passe 0 pour indiquer que ce n'est pas la page de bienvenue
         
         // Pause de 10 ms pour contrôler la vitesse de rafraîchissement
         SDL_Delay(10);

@@ -39,9 +39,10 @@ void  init_textures(SDL_Renderer *renderer, textures_t *textures);
 void apply_background(SDL_Renderer *renderer, textures_t *textures);
 void apply_message(SDL_Renderer *renderer, TTF_Font *font, world_t * world);
 void apply_sprite(SDL_Renderer *renderer, SDL_Texture *texture, sprite_t *sprite);
-void display_welcome(SDL_Renderer *renderer, textures_t *textures);
+void display_welcome(SDL_Renderer *renderer, textures_t *textures, int y_position) ;
+void animate_welcome(SDL_Renderer *renderer, textures_t *textures) ;
 void apply_enemies(SDL_Renderer *renderer, SDL_Texture *texture, world_t * world);
-void refresh_graphics(SDL_Renderer *renderer, world_t *world, textures_t *textures, int is_welcome_page);
+void refresh_graphics(SDL_Renderer *renderer, world_t *world, textures_t *textures, int is_welcome_page, int y_position);
 void clean(SDL_Window *window, SDL_Renderer * renderer, textures_t *textures, world_t * world);
 void init(SDL_Window **window, SDL_Renderer ** renderer, textures_t *textures, world_t * world);
 

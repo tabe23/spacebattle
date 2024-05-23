@@ -102,7 +102,11 @@ void apply_message(SDL_Renderer *renderer, TTF_Font *font, world_t * world){
 
     if (world->etat_partie == 2){
         char end[] = "YOU WON";
+        char yom[1000];
+        int sc = compteur_score(world) * 2;
+        sprintf(yom,"SCORE: %d",sc);
         apply_text(renderer,SCREEN_WIDTH/2 -50 ,SCREEN_HEIGHT/2- 50,100,50,end,font);
+        apply_text(renderer,SCREEN_WIDTH/2 -50 ,SCREEN_HEIGHT/2,100,50,yom,font);
     }
 
     if (world->etat_partie == 3){
@@ -122,20 +126,42 @@ void apply_message(SDL_Renderer *renderer, TTF_Font *font, world_t * world){
  * \brief Fonction qui affiche la page de bienvenue avant le début du jeu
  * \param renderer le renderer
  * \param textures les textures
+ * \param y_position la position verticale de la texture
  */
-void display_welcome(SDL_Renderer *renderer, textures_t *textures) {
+void display_welcome(SDL_Renderer *renderer, textures_t *textures, int y_position) {
     // Effacer le rendu actuel
     clear_renderer(renderer);
     
     // Appliquer la texture du fond de la page de bienvenue
-    apply_texture(textures->welcome_background, renderer, 0, 0);
+    apply_texture(textures->welcome_background, renderer, 0, y_position);
     
     // Afficher le texte "Welcome" au centre de l'écran
-    apply_text(renderer, SCREEN_WIDTH/2 - 50, SCREEN_HEIGHT/2 - 25, 100, 50, "Welcome", textures->font);
+    apply_text(renderer, SCREEN_WIDTH / 2 - 50, y_position + SCREEN_HEIGHT / 2 - 25, 100, 50, "Welcome", textures->font);
     
     // Mettre à jour l'écran
     update_screen(renderer);
 }
+
+/**
+ * \brief Fonction qui anime la page de bienvenue en la faisant glisser vers le bas
+ * \param renderer le renderer
+ * \param textures les textures
+ */
+void animate_welcome(SDL_Renderer *renderer, textures_t *textures) {
+    int y_position = -SCREEN_HEIGHT; // Commence au-dessus de l'écran
+
+    while (y_position < 0) {
+        refresh_graphics(renderer, NULL, textures, 1, y_position); // Passe 1 pour indiquer que c'est la page de bienvenue
+        y_position += 5; // Déplacer vers le bas de 5 pixels à chaque itération
+        SDL_Delay(10); // Pause pour contrôler la vitesse de l'animation
+    }
+
+    // Afficher la page de bienvenue en position finale pour un court moment
+    refresh_graphics(renderer, NULL, textures, 1, 0); // Affiche la page de bienvenue en position finale
+    SDL_Delay(1000);
+}
+
+
 
 
 /**
@@ -144,11 +170,12 @@ void display_welcome(SDL_Renderer *renderer, textures_t *textures) {
  * \param world les données du monde
  * \param textures les textures
  * \param is_welcome_page un indicateur pour déterminer si c'est la page de bienvenue
+ * \param y_position la position verticale de la texture de bienvenue (utilisée seulement si is_welcome_page est vrai)
  */
-void refresh_graphics(SDL_Renderer *renderer, world_t *world, textures_t *textures, int is_welcome_page) {
-    // Si c'est la page de bienvenue, afficher la page de bienvenue
+void refresh_graphics(SDL_Renderer *renderer, world_t *world, textures_t *textures, int is_welcome_page, int y_position) {
+    // Si c'est la page de bienvenue, afficher la page de bienvenue avec la position donnée
     if (is_welcome_page) {
-        display_welcome(renderer, textures);
+        display_welcome(renderer, textures, y_position);
         return;
     }
     
@@ -167,6 +194,7 @@ void refresh_graphics(SDL_Renderer *renderer, world_t *world, textures_t *textur
     // Mettre à jour l'écran
     update_screen(renderer);
 }
+
 
 
 /**
@@ -201,5 +229,5 @@ void init(SDL_Window **window, SDL_Renderer **renderer, textures_t *textures, wo
     init_textures(*renderer, textures);
     
     // Charger la texture du fond de la page de bienvenue
-    textures->welcome_background = load_image("/home/profil/tabeojon1u/Bureau/git/methodo2024-ispi-tp-ei3-tabe-tchente/projet/ressources/welcome_background.bmp", *renderer);
+    textures->welcome_background = load_image("ressources/welcome_background.bmp", *renderer);
 }

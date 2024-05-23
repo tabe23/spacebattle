@@ -19,6 +19,7 @@
 
 struct textures_s{
     SDL_Texture* background; /*!< Texture liée à l'image du fond de l'écran. */
+    SDL_Texture* welcome_background; /*!< Texture liée à l'image du fond de l'écran. */
     SDL_Texture* vaisseau; /*!< Texture liée a l'image du vaisseau */
     SDL_Texture* ennemi; /*!< Texture liée a l'image d'ennemi */
     SDL_Texture* missile; /*!< Texture liée a l'image du missile*/
@@ -38,8 +39,9 @@ void  init_textures(SDL_Renderer *renderer, textures_t *textures);
 void apply_background(SDL_Renderer *renderer, textures_t *textures);
 void apply_message(SDL_Renderer *renderer, TTF_Font *font, world_t * world);
 void apply_sprite(SDL_Renderer *renderer, SDL_Texture *texture, sprite_t *sprite);
+void display_welcome(SDL_Renderer *renderer, textures_t *textures);
 void apply_enemies(SDL_Renderer *renderer, SDL_Texture *texture, world_t * world);
-void refresh_graphics(SDL_Renderer *renderer, world_t *world,textures_t *textures);
+void refresh_graphics(SDL_Renderer *renderer, world_t *world, textures_t *textures, int is_welcome_page);
 void clean(SDL_Window *window, SDL_Renderer * renderer, textures_t *textures, world_t * world);
 void init(SDL_Window **window, SDL_Renderer ** renderer, textures_t *textures, world_t * world);
 

@@ -118,42 +118,56 @@ void apply_message(SDL_Renderer *renderer, TTF_Font *font, world_t * world){
     
 }
 
-
 /**
- * \brief La fonction rafraichit l'écran en fonction de l'état des données du monde
- * \param renderer la surface de l'écran de jeu
- * \param world les données du monde
+ * \brief Fonction qui affiche la page de bienvenue avant le début du jeu
+ * \param renderer le renderer
  * \param textures les textures
  */
-
-void refresh_graphics(SDL_Renderer *renderer, world_t *world,textures_t *textures){
-    
-    //on vide le renderer
+void display_welcome(SDL_Renderer *renderer, textures_t *textures) {
+    // Effacer le rendu actuel
     clear_renderer(renderer);
     
-    //application des textures dans le renderer
-    apply_background(renderer, textures);
+    // Appliquer la texture du fond de la page de bienvenue
+    apply_texture(textures->welcome_background, renderer, 0, 0);
     
-    //affichage du vaisseau
-    apply_sprite(renderer,textures->vaisseau,&(world->vaisseau));
-
-    //affichage d'ennemi
-    //apply_sprite(renderer,textures->ennemi,&(world->ennemi));
-
-     //affichage du missile
-    apply_sprite(renderer,textures->missile,&(world->missile));
-
-     //affichage des enemies
-    apply_enemies(renderer,textures->ennemi,world);
-
-    //affichagge du texts
-    apply_message(renderer,textures->font,world);
-
-
+    // Afficher le texte "Welcome" au centre de l'écran
+    apply_text(renderer, SCREEN_WIDTH/2 - 50, SCREEN_HEIGHT/2 - 25, 100, 50, "Welcome", textures->font);
     
-    // on met à jour l'écran
+    // Mettre à jour l'écran
     update_screen(renderer);
 }
+
+
+/**
+ * \brief La fonction rafraîchit l'écran en fonction de l'état des données du monde
+ * \param renderer le renderer
+ * \param world les données du monde
+ * \param textures les textures
+ * \param is_welcome_page un indicateur pour déterminer si c'est la page de bienvenue
+ */
+void refresh_graphics(SDL_Renderer *renderer, world_t *world, textures_t *textures, int is_welcome_page) {
+    // Si c'est la page de bienvenue, afficher la page de bienvenue
+    if (is_welcome_page) {
+        display_welcome(renderer, textures);
+        return;
+    }
+    
+    // Sinon, afficher le jeu normalement
+    
+    // Vider le renderer
+    clear_renderer(renderer);
+    
+    // Appliquer les textures dans le renderer
+    apply_background(renderer, textures);
+    apply_sprite(renderer, textures->vaisseau, &(world->vaisseau));
+    apply_sprite(renderer, textures->missile, &(world->missile));
+    apply_enemies(renderer, textures->ennemi, world);
+    apply_message(renderer, textures->font, world);
+    
+    // Mettre à jour l'écran
+    update_screen(renderer);
+}
+
 
 /**
 * \brief fonction qui nettoie le jeu: nettoyage de la partie graphique (SDL), nettoyage des textures, nettoyage des données
@@ -172,17 +186,20 @@ void clean(SDL_Window *window, SDL_Renderer * renderer, textures_t *textures, wo
 
 
 /**
- * \brief fonction qui initialise le jeu: initialisation de la partie graphique (SDL), chargement des textures, initialisation des données
+ * \brief Fonction qui initialise le jeu: initialisation de la partie graphique (SDL), chargement des textures, initialisation des données
  * \param window la fenêtre du jeu
  * \param renderer le renderer
  * \param textures les textures
  * \param wordl le monde
  */
-
-void init(SDL_Window **window, SDL_Renderer ** renderer, textures_t *textures, world_t * world){
-     init_ttf();
-    init_sdl(window,renderer,SCREEN_WIDTH, SCREEN_HEIGHT);
+void init(SDL_Window **window, SDL_Renderer **renderer, textures_t *textures, world_t *world) {
+    init_ttf();
+    init_sdl(window, renderer, SCREEN_WIDTH, SCREEN_HEIGHT);
     init_data(world);
-    init_textures(*renderer,textures);
-   
+    
+    // Charger les textures
+    init_textures(*renderer, textures);
+    
+    // Charger la texture du fond de la page de bienvenue
+    textures->welcome_background = load_image("ressources/space-background.bmp", *renderer);
 }

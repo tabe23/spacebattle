@@ -34,7 +34,7 @@ void  init_textures(SDL_Renderer *renderer, textures_t *textures){
     textures->vaisseau = load_image( "ressources/spaceship.bmp",renderer);
     textures->ennemi = load_image( "ressources/enemy.bmp",renderer);
     textures->missile = load_image( "ressources/missile.bmp",renderer);
-    textures->font = load_font("arial.ttf",14);
+    textures->font = load_font("Times_New_Roman.ttf",14);
     
 }
 
@@ -136,7 +136,7 @@ void display_welcome(SDL_Renderer *renderer, textures_t *textures, int y_positio
     apply_texture(textures->welcome_background, renderer, 0, y_position);
     
     // Afficher le texte "Welcome" au centre de l'écran
-    apply_text(renderer, SCREEN_WIDTH / 2 - 50, y_position + SCREEN_HEIGHT / 2 - 25, 100, 50, "Welcome", textures->font);
+    apply_text(renderer, SCREEN_WIDTH / 2 - 50, y_position + SCREEN_HEIGHT / 2 - 25, 100, 50, "WELCOME", textures->font);
     
     // Mettre à jour l'écran
     update_screen(renderer);

@@ -378,18 +378,9 @@ void compute_game(world_t* world) {
        
     }
     else{
-        pause(2500);
+        pause(WAIT_ITERATIONS);
         
        world->gameover = 1;
-        /*
-        // Increment the counter for iterations after the game ends
-        world->temps_dattend ++;
-
-        // Check if the wait period is over
-        if (world->temps_dattend >= WAIT_ITERATIONS) {
-            world->gameover = 1;  
-        }
-        */
         
     }
     

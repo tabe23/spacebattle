@@ -30,7 +30,7 @@ void clean_textures(textures_t *textures){
 */
 
 void  init_textures(SDL_Renderer *renderer, textures_t *textures){
-    textures->background = load_image("/home/profil/tabeojon1u/Bureau/Espace-Etudiant/git/methodo2024-ispi-tp-ei3-tabe-tchente/projet/ressources/picture.bmp",renderer);
+    textures->background = load_image("ressources/background-two.bmp",renderer);
     textures->vaisseau = load_image( "ressources/spaceship.bmp",renderer);
     textures->ennemi = load_image( "ressources/enemy.bmp",renderer);
     textures->missile = load_image( "ressources/missile.bmp",renderer);
@@ -109,7 +109,11 @@ void apply_message(SDL_Renderer *renderer, TTF_Font *font, world_t * world){
         char pom[1000];
         int nr = world->cpt_outgone;
         sprintf(pom,"%d ESCAPED",nr);
+        char yom[1000];
+        int sc = compteur_score(world);
+        sprintf(yom,"SCORE: %d",sc);
         apply_text(renderer,SCREEN_WIDTH/2 -50 ,SCREEN_HEIGHT/2- 50,100,50,pom,font);
+        apply_text(renderer,SCREEN_WIDTH/2 -50 ,SCREEN_HEIGHT/2,100,50,yom,font);
     }
     
 }

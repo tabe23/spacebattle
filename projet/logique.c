@@ -335,7 +335,7 @@ void collision(world_t* world, textures_t *textures, SDL_Renderer *renderer){
 
         /*collision de sprites entre enemies et missile*/
         sprites_collide(&(world->missile), &world->enemies[i]);
-        if (sprites_collide(&(world->missile), &world->enemies[i]) && world->enemies[i].is_visible == 1){
+        if (sprites_collide(&(world->missile), &world->enemies[i]) && world->enemies[i].is_visible == 1 && world->missile.is_visible == 1){
             /*image d'explosion*/
             trigger_explosion(renderer, world->enemies[i].x, world->enemies[i].y, textures);
         }
